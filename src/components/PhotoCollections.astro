@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { photographyCollections } from '../lib/photography';
+const collections = await photographyCollections();
+---
+<section class="photography" aria-labelledby="photography-title">
+  <div class="personal-section-heading"><Icon name="camera" size={18} /><h2 id="photography-title">Photography</h2></div>
+  {collections.length ? (
+    <ul class="photo-collections" role="list">
+      {collections.map((collection) => (
+        <li class="photo-collection" data-gallery>
+          <a class="collection-cover" href={collection.photos[0].url} data-gallery-open>
+            <span class="photo-stack" aria-hidden="true">
+              {collection.photos.slice(0, 3).reverse().map((photo) => <img src={photo.preview?.url ?? photo.url} alt="" loading="lazy" decoding="async" />)}
+            </span>
+            <span class="collection-label">
+              <strong>{collection.title}</strong><span>{collection.photos.length} photos <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+          {collection.description && <p>{collection.description}</p>}
+          <div hidden>
+            {collection.photos.map((photo) => (
+              <a href={photo.url} data-enlarge data-title={collection.title} data-alt={photo.alt} data-caption={photo.caption}>{photo.alt}</a>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>I’ll add location-based collections as I put together my photographs.</p>
+  )}
+</section>

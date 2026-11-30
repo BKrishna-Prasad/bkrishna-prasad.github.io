@@ -1,0 +1,18 @@
+{
+  "title": "London, United Kingdom",
+  "cover": "st-pauls-at-night.webp",
+  "photos": {
+    "st-pauls-at-night.webp": {
+      "alt": "A red double-decker bus passing the illuminated dome of St Paul’s Cathedral at night.",
+      "caption": "St Paul’s Cathedral at night"
+    },
+    "elizabeth-tower.webp": {
+      "alt": "The lit clock face and stonework of Elizabeth Tower beside the Palace of Westminster at night.",
+      "caption": "Elizabeth Tower, Westminster"
+    },
+    "tavistock-square.webp": {
+      "alt": "A seated statue of Mahatma Gandhi among bare trees in Tavistock Square Gardens.",
+      "caption": "Tavistock Square Gardens"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+---
+import EnergyLandscape from '../components/EnergyLandscape.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { site } from '../config/site';
+import '../styles/home.css';
+---
+
+<SiteLayout>
+  <main class="home" id="main-content" tabindex="-1">
+    <div class="home-identity">
+      <h1>{site.name}</h1>
+      <p class="home-descriptor">{site.descriptor}</p>
+      <SiteNav variant="rail" current="/" />
+      <ProfileLinks />
+    </div>
+
+    <EnergyLandscape />
+  </main>
+</SiteLayout>

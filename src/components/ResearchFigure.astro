@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props {
+  figure: CollectionEntry<'work'>['data']['figures'][number];
+  featured: boolean;
+}
+const { figure, featured } = Astro.props;
+const primary = figure.display.at(-1)!;
+const srcset = figure.display.map(({ src, width }) => `${src} ${width}w`).join(', ');
+---
+<figure class="project-figure">
+  <a class="figure-link" href={figure.detail.src} data-enlarge data-title={figure.label} data-caption={figure.caption} aria-label={`Enlarge ${figure.label}`}>
+    <img src={primary.src} srcset={srcset} sizes={featured ? '(min-width: 64rem) 46rem, 92vw' : '(min-width: 52rem) 31vw, 92vw'}
+      width={primary.width} height={primary.height} alt={figure.alt} loading={featured ? 'eager' : 'lazy'} decoding="async" />
+    <span class="figure-expand"><Icon name="expand" size={15} /></span>
+  </a>
+  <figcaption><strong>{figure.label}</strong><span>{figure.caption}</span></figcaption>
+</figure>

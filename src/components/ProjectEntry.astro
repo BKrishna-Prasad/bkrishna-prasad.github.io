@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import ResearchFigure from './ResearchFigure.astro';
+
+interface Props { project: CollectionEntry<'work'> }
+const { project } = Astro.props;
+const { title, context, summary, links, figures, featured, credit, sources } = project.data;
+---
+
+<article class:list={['project', { featured }]}>
+  <header class="project-heading">
+    <p class="metadata">{context}</p>
+    <h2>{title}</h2>
+  </header>
+  <div class="project-copy">
+    <p class="project-summary">{summary}</p>
+    <ul class="project-links" role="list">
+      {links.map(({ label, url, icon }) => <li><a class="icon-action" href={url}><Icon name={icon} />{label}</a></li>)}
+    </ul>
+  </div>
+  <div class="project-figures">
+    {figures.map((figure) => <ResearchFigure figure={figure} featured={featured} />)}
+  </div>
+  <details class="figure-credits">
+    <summary>Figure credits</summary>
+    <p>{credit}</p>
+    <ul>
+      {[...sources, ...figures.map(({ source }) => source)].map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
+    </ul>
+  </details>
+</article>

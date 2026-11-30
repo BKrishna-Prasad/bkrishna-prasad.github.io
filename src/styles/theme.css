@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+  --paper: #faf9f5;
+  --ink: #28332f;
+  --muted: #52615b;
+  --muted-teal: #3f696d;
+  --rust: #a35b43;
+  --warm-stone: #e4e2d7;
+  --accent: var(--muted-teal);
+  --accent-soft: #edf2ee;
+  --rule: #d5dad2;
+  --figure-paper: #fff;
+  --plate-paper: #f0ebe1;
+  --personal-paper: #f8f3e9;
+  --frame-radius: .48rem;
+  --frame-shadow: 0 .6rem 1.5rem #2b352c13;
+  --youtube-filter: invert(25%) sepia(62%) saturate(3411%) hue-rotate(345deg) brightness(89%) contrast(101%);
+  --basin-about: #a35942;
+  --basin-work: #3b6b72;
+  --basin-personal: #69643c;
+  --media-backdrop: #242927;
+  --play-ink: #fff;
+  --play-overlay: #202725df;
+  --home-paper: var(--paper);
+  --home-ink: var(--ink);
+  --home-muted: var(--muted);
+  --home-rule: color-mix(in srgb, var(--rule) 80%, var(--warm-stone));
+  --home-link: var(--muted-teal);
+  --home-link-hover: var(--accent-soft);
+  --landscape-furrow: #8b8d7a;
+  --landscape-clay: #c5b899;
+  --landscape-crest: #eee4ce;
+  --landscape-cut: #a08a6d;
+  --landscape-ball: #2e6478;
+  --landscape-shadow: #716553;
+  --landscape-contour: #57574a;
+  --landscape-hatch: #6e5745;
+
+  --heading-font: Georgia, 'Times New Roman', serif;
+  --body-font: system-ui, 'Segoe UI', sans-serif;
+  --mono-font: 'Cascadia Mono', ui-monospace, Consolas, monospace;
+  --page-width: 73rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(2.5rem, 6vw, 5rem);
+  --grid-gap: clamp(1.5rem, 5vw, 4.75rem);
+  --text-width: 65ch;
+  --transition: 160ms ease;
+  --page-transition-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms;
+    --page-transition-duration: 0ms;
+  }
+}

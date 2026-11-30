@@ -1,0 +1,22 @@
+{
+  "title": "Istanbul, Türkiye",
+  "cover": "ferry-and-flag.webp",
+  "photos": {
+    "ferry-and-flag.webp": {
+      "alt": "A red Turkish flag above the water, with ferries and Istanbul’s waterfront beyond.",
+      "caption": "The ferry at dusk"
+    },
+    "across-the-bosphorus.webp": {
+      "alt": "Birds over the Bosphorus with a hazy skyline and Çamlıca Tower in the distance.",
+      "caption": "Across the Bosphorus"
+    },
+    "courtyard-arch.webp": {
+      "alt": "An ornate arch framing the courtyard and domes of an Istanbul mosque.",
+      "caption": "Through the courtyard arch"
+    },
+    "waterfront-at-night.webp": {
+      "alt": "An illuminated mosque with two minarets reflected in the water at night.",
+      "caption": "Istanbul waterfront at night"
+    }
+  }
+}

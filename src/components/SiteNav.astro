@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import type { SitePath } from '../config/site';
+
+interface Props {
+  variant?: 'rail' | 'header';
+  current?: SitePath;
+}
+
+const { variant = 'header', current } = Astro.props;
+---
+
+<nav
+  class:list={['site-nav', `site-nav--${variant}`, { 'page-width': variant === 'header' }]}
+  aria-label={variant === 'rail' ? 'Portfolio sections' : 'Main navigation'}
+>
+  {variant === 'header' && (
+    <a class="site-nav__home" href="/" aria-current={current === '/' ? 'page' : undefined}><Icon name="house" size={14} />Home</a>
+  )}
+  <ul role="list">
+    {site.navigation.map(({ href, label }) => (
+      <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}{variant === 'rail' && <Icon name="chevron-right" size={11} />}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav--header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .15rem 1.25rem;
+    min-block-size: 4.25rem;
+    padding-block: .45rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .site-nav--header ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(.56rem, 2.3vw, 1.5rem);
+  }
+
+  .site-nav--header a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--muted);
+    font-size: .875rem;
+    text-decoration: none;
+  }
+
+  .site-nav--header a:hover,
+  .site-nav--header a[aria-current='page'] {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .site-nav--header .site-nav__home {
+    gap: .45rem;
+    color: var(--ink);
+    font-weight: 650;
+  }
+</style>

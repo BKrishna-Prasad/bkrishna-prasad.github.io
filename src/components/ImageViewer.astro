@@ -1,0 +1,83 @@
+<dialog class="image-viewer" data-image-viewer aria-labelledby="image-viewer-title">
+  <div class="viewer-bar">
+    <h2 id="image-viewer-title" data-viewer-title>Image viewer</h2>
+    <button type="button" data-viewer-close autofocus>Close <span aria-hidden="true">×</span></button>
+  </div>
+  <figure>
+    <img data-viewer-image alt="" />
+    <figcaption data-viewer-caption></figcaption>
+  </figure>
+  <div class="viewer-controls" data-viewer-controls hidden>
+    <button type="button" data-viewer-previous aria-label="Previous photo">←</button>
+    <span data-viewer-count aria-live="polite"></span>
+    <button type="button" data-viewer-next aria-label="Next photo">→</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-image-viewer]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const title = dialog.querySelector<HTMLElement>('[data-viewer-title]')!;
+    const image = dialog.querySelector<HTMLImageElement>('[data-viewer-image]')!;
+    const caption = dialog.querySelector<HTMLElement>('[data-viewer-caption]')!;
+    const count = dialog.querySelector<HTMLElement>('[data-viewer-count]')!;
+    const controls = dialog.querySelector<HTMLElement>('[data-viewer-controls]')!;
+    let opener: HTMLAnchorElement | null = null;
+    let photos: HTMLAnchorElement[] = [];
+    let current = 0;
+
+    const show = () => {
+      const photo = photos[current];
+      image.src = photo.href;
+      image.alt = photo.dataset.alt ?? photo.querySelector('img')?.alt ?? '';
+      title.textContent = photo.dataset.title ?? 'Image viewer';
+      caption.textContent = photo.dataset.caption ?? '';
+      controls.hidden = photos.length < 2;
+      count.textContent = `${current + 1} / ${photos.length}`;
+    };
+    const move = (step: number) => {
+      if (photos.length < 2) return;
+      current = (current + step + photos.length) % photos.length;
+      show();
+    };
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const trigger = (event.target as Element).closest<HTMLAnchorElement>('a[data-enlarge], a[data-gallery-open]');
+      if (!trigger) return;
+      const gallery = trigger.closest('[data-gallery]');
+      photos = gallery ? [...gallery.querySelectorAll<HTMLAnchorElement>('a[data-enlarge]')] : [trigger];
+      if (!photos.length) return;
+      event.preventDefault();
+      opener = trigger;
+      current = Math.max(0, photos.indexOf(trigger));
+      show();
+      dialog.showModal();
+    });
+    dialog.querySelector('[data-viewer-close]')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-viewer-previous]')?.addEventListener('click', () => move(-1));
+    dialog.querySelector('[data-viewer-next]')?.addEventListener('click', () => move(1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    let touchX: number | undefined;
+    image.addEventListener('pointerdown', (event) => { touchX = event.pointerType === 'touch' ? event.clientX : undefined; });
+    image.addEventListener('pointerup', (event) => {
+      if (touchX !== undefined && Math.abs(event.clientX - touchX) > 45) move(event.clientX < touchX ? 1 : -1);
+      touchX = undefined;
+    });
+    image.addEventListener('pointercancel', () => { touchX = undefined; });
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) {
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    } });
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+      opener?.focus({ preventScroll: true });
+      opener = null;
+    });
+  }
+</script>

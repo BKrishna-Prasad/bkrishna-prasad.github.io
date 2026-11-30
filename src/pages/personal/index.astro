@@ -1,0 +1,36 @@
+---
+import Icon from '../../components/Icon.astro';
+import ImageViewer from '../../components/ImageViewer.astro';
+import PhotoCollections from '../../components/PhotoCollections.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import { site } from '../../config/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const { label, href } = site.navigation.find(({ id }) => id === 'personal')!;
+const { performance } = site;
+---
+
+<SiteLayout title={label} canonicalPath={href} tone="personal">
+  <header><SiteNav current={href} /></header>
+  <main class="page-width personal" id="main-content" tabindex="-1">
+    <h1 class="content-heading">{label}</h1>
+    <PhotoCollections />
+    <section class="music" aria-labelledby="music-title">
+      <div class="personal-section-heading"><h2 id="music-title">Music</h2></div>
+      <a class="performance" href={performance.url} aria-labelledby="performance-title watch-label">
+        <div class="video-thumbnail">
+          <img src={performance.thumbnail.url} width={performance.thumbnail.width} height={performance.thumbnail.height}
+            alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          <span class="play-indicator" aria-hidden="true"><Icon name="play" size={17} /></span>
+        </div>
+        <div class="performance-copy">
+          <h3 id="performance-title">{performance.title}</h3>
+          {performance.description && <p>{performance.description}</p>}
+          <p class="credit">Video by {performance.credit}</p>
+          <span id="watch-label" class="watch-link"><Icon name="youtube" size={22} />Watch on YouTube</span>
+        </div>
+      </a>
+    </section>
+    <ImageViewer />
+  </main>
+</SiteLayout>

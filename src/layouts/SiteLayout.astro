@@ -1,0 +1,36 @@
+---
+import '../styles/theme.css';
+import '../styles/portfolio.css';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  tone?: 'personal';
+  canonicalPath?: string;
+}
+
+const { title, description = site.description, tone, canonicalPath = Astro.url.pathname } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="en-GB" data-tone={tone}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl.href} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl.href} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <slot />
+  </body>
+</html>

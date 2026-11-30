@@ -1,0 +1,33 @@
+---
+import ProfileLinks from '../../components/ProfileLinks.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import { site } from '../../config/site';
+import { Content } from '../../content/about.md';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const { label, href } = site.navigation.find(({ id }) => id === 'about')!;
+const { illustration } = site.about;
+---
+
+<SiteLayout title={label} canonicalPath={href}>
+  <header><SiteNav current={href} /></header>
+  <main class="page-width about" id="main-content" tabindex="-1">
+    <div class="about-layout">
+      <section class="about-introduction" aria-labelledby="about-title">
+        <h1 class="content-heading" id="about-title">{label}</h1>
+        <div class="about-prose"><Content /></div>
+        <ProfileLinks />
+      </section>
+      <figure class="about-plate">
+        <div class="plate-frame">
+          <img src={illustration.src} width={illustration.width} height={illustration.height} alt={illustration.alt} decoding="async" />
+        </div>
+        <figcaption>
+          <strong>{illustration.title}</strong>
+          <span>{illustration.caption}</span>
+          <span class="credit">{illustration.credit} · <a href={illustration.source}>Wikimedia Commons</a></span>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+</SiteLayout>

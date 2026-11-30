@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectEntry from '../../components/ProjectEntry.astro';
+import ImageViewer from '../../components/ImageViewer.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import { site } from '../../config/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const { label, href } = site.navigation.find(({ id }) => id === 'work')!;
+const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<SiteLayout title={label} canonicalPath={href}>
+  <header><SiteNav current={href} /></header>
+  <main class="page-width work" id="main-content" tabindex="-1">
+    <h1 class="content-heading">{label}</h1>
+    {projects.map((project) => <ProjectEntry project={project} />)}
+    <ImageViewer />
+  </main>
+</SiteLayout>
