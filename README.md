@@ -54,9 +54,3 @@ The ball follows the local slope of an illustrative heightfield. The memory expe
 Direct navigation works without JavaScript. The memory experiment also works with the static terrain fallback when WebGL is unavailable. Tests verify all 4,096 network inputs, downhill terrain paths and local project assets.
 
 [Font Awesome Free icon licence](public/icons/font-awesome-license.txt)
-
-## Deploy to GitHub Pages
-
-In the `bkrishna-prasad.github.io` repository, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow tests and builds pushes to `main`. To rerun a deployment, select **Actions → Deploy to GitHub Pages → Run workflow** and choose `main`.
-
-Review committed files before publishing. After the workflow succeeds, check the homepage, three section pages and linked assets over HTTPS in a signed-out browser. To restore a previous deployment, revert the deployment commit and push the revert to `main`.
