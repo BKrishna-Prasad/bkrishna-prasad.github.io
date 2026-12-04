@@ -1,19 +1,166 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
+
 interface Props {
-  figure: CollectionEntry<'work'>['data']['figures'][number];
-  featured: boolean;
+  figures: CollectionEntry<'work'>['data']['figures'];
+  featured?: boolean;
 }
-const { figure, featured } = Astro.props;
-const primary = figure.display.at(-1)!;
-const srcset = figure.display.map(({ src, width }) => `${src} ${width}w`).join(', ');
+
+const { figures, featured = false } = Astro.props;
+const [front, ...backing] = figures;
+const primary = front.display.at(-1)!;
+const srcset = front.display.length > 1
+  ? front.display.map(({ src, width }) => `${src} ${width}w`).join(', ')
+  : undefined;
 ---
-<figure class="project-figure">
-  <a class="figure-link" href={figure.detail.src} data-enlarge data-title={figure.label} data-caption={figure.caption} aria-label={`Enlarge ${figure.label}`}>
-    <img src={primary.src} srcset={srcset} sizes={featured ? '(min-width: 64rem) 46rem, 92vw' : '(min-width: 52rem) 31vw, 92vw'}
-      width={primary.width} height={primary.height} alt={figure.alt} loading={featured ? 'eager' : 'lazy'} decoding="async" />
-    <span class="figure-expand"><Icon name="expand" size={15} /></span>
-  </a>
-  <figcaption><strong>{figure.label}</strong><span>{figure.caption}</span></figcaption>
+
+<figure class="research-gallery" data-gallery>
+  <div class="research-gallery__deck">
+    {backing.map((figure, index) => {
+      const preview = figure.display[0];
+      return (
+        <div class="research-gallery__sheet" style={`--sheet-index: ${index + 1}`} aria-hidden="true">
+          <img src={preview.src} alt="" width={preview.width} height={preview.height} loading="lazy" decoding="async" />
+        </div>
+      );
+    })}
+    <a class="research-gallery__trigger" href={front.detail.src} data-gallery-open
+      aria-label={backing.length ? `Enlarge ${front.label}, figure 1 of ${figures.length}` : `Enlarge ${front.label}`}>
+      <div class="research-gallery__stage">
+        <img src={primary.src} srcset={srcset}
+          sizes={srcset && '(min-width: 68rem) 40rem, 90vw'} width={primary.width} height={primary.height}
+          alt={front.alt} loading={featured ? 'eager' : 'lazy'} decoding="async" />
+      </div>
+      <span class="research-gallery__chrome" aria-hidden="true">
+        <span class="research-gallery__action"><Icon name="expand" size={15} /> Enlarge</span>
+        {backing.length > 0 && <span class="research-gallery__count">1 / {figures.length}</span>}
+      </span>
+    </a>
+  </div>
+  <figcaption>{front.caption}</figcaption>
+  <div hidden>
+    {figures.map((figure) => (
+      <a href={figure.detail.src} data-enlarge data-title={figure.label} data-caption={figure.caption} data-alt={figure.alt}>
+        {figure.label}
+      </a>
+    ))}
+  </div>
 </figure>
+
+<style>
+  .research-gallery {
+    --stack-reserve: var(--research-stack-reserve, clamp(1.25rem, 3vw, 2.125rem));
+    --stack-step: clamp(.5rem, 1.1vw, .9rem);
+    --stack-extra: 0rem;
+    --plate-border: color-mix(in srgb, var(--accent) 31%, var(--rule));
+    min-width: 0;
+    margin: 0;
+  }
+  .research-gallery__deck {
+    position: relative;
+    isolation: isolate;
+    padding-block-start: var(--stack-reserve);
+    padding-inline-end: var(--stack-reserve);
+  }
+  .research-gallery__sheet,
+  .research-gallery__trigger {
+    overflow: hidden;
+    border: 1px solid var(--plate-border);
+    border-radius: var(--frame-radius);
+    box-shadow: var(--frame-shadow);
+    background: var(--figure-paper);
+  }
+  .research-gallery__sheet {
+    --sheet-step: calc(var(--sheet-index) * var(--stack-step));
+    --sheet-nudge: calc(var(--sheet-index) * var(--stack-extra));
+    position: absolute;
+    z-index: calc(2 - var(--sheet-index));
+    inset: calc(var(--stack-reserve) - var(--sheet-step)) calc(var(--stack-reserve) - var(--sheet-step))
+      var(--sheet-step) var(--sheet-step);
+    transform: translate(var(--sheet-nudge), calc(-1 * var(--sheet-nudge)));
+    transition: transform var(--transition);
+    pointer-events: none;
+  }
+  .research-gallery__sheet img {
+    position: absolute;
+    inset: .2rem .24rem auto auto;
+    width: min(48%, 19rem);
+    height: 65%;
+    object-fit: contain;
+    object-position: right top;
+  }
+  .research-gallery__trigger {
+    position: relative;
+    z-index: 2;
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .research-gallery__stage {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    padding: clamp(.3rem, 1vw, .75rem);
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .research-gallery__stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .research-gallery__chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-height: 2.4rem;
+    padding: .35rem .65rem;
+    border-block-start: 1px solid var(--rule);
+    background: var(--control-paper);
+    color: var(--muted);
+    font-size: .75rem;
+  }
+  .research-gallery__action {
+    display: inline-flex;
+    align-items: center;
+    gap: .38rem;
+    padding: .15rem .38rem;
+    border-radius: .24rem;
+    font-weight: 630;
+    transition: background-color var(--transition), color var(--transition);
+  }
+  .research-gallery__count {
+    font-variant-numeric: tabular-nums;
+    padding-inline: .22rem;
+  }
+  .research-gallery__trigger:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .research-gallery__deck:has(.research-gallery__trigger:focus-visible) { --stack-extra: .125rem; }
+  .research-gallery__trigger:is(:focus-visible, :active) .research-gallery__action {
+    color: var(--ink);
+    background: var(--accent-soft);
+  }
+  @media (hover: hover) {
+    .research-gallery__deck:has(.research-gallery__trigger:hover) { --stack-extra: .125rem; }
+    .research-gallery__trigger:hover { border-color: var(--accent); }
+    .research-gallery__trigger:hover .research-gallery__action {
+      color: var(--ink);
+      background: var(--accent-soft);
+    }
+  }
+  .research-gallery figcaption {
+    margin-block-start: .55rem;
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.45;
+  }
+  :global(html[data-theme='night']) .research-gallery__action :global(img) { filter: invert(1); }
+  @media (prefers-reduced-motion: reduce) {
+    .research-gallery__deck:has(.research-gallery__trigger:is(:hover, :focus-visible)) { --stack-extra: 0rem; }
+  }
+</style>

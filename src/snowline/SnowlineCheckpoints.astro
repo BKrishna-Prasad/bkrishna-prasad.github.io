@@ -1,0 +1,28 @@
+---
+import { snowlineDestinations } from './destinations';
+import { snowlineViewBox } from './profile.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+{
+  snowlineDestinations.map(({ id, label, href, basin, bits }) => {
+    const x = (basin.x / snowlineViewBox.width) * 100;
+    const y = (basin.y / snowlineViewBox.height) * 100;
+
+    return (
+      <a
+        class="snowline__checkpoint"
+        href={base + href}
+        aria-label={label}
+        data-snowline-checkpoint={id}
+        data-basin={basin.id}
+        data-memory={bits}
+        data-label-align={x > 85 ? 'end' : undefined}
+        style={`--checkpoint-x: ${x}%; --checkpoint-y: ${y}%;`}
+      >
+        <span class="snowline__checkpoint-label" aria-hidden="true">{label}</span>
+      </a>
+    );
+  })
+}

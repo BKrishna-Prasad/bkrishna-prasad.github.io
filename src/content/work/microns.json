@@ -1,80 +1,57 @@
 {
-  "title": "MICrONS Cortical Microcircuit Modelling",
-  "context": "Connectomics & biophysical modelling",
-  "summary": "I reconstructed a selected 20-neuron excitatory microcircuit in mouse visual cortex from MICrONS connectomics data. I used the reconstructed morphology and observed synapses to explore how the model responded to input under provisional physiological parameters.",
+  "title": "Reconstructing and Simulating a Cortical Microcircuit",
+  "context": "Connectomics & biophysical modelling · 2026",
+  "summary": "How does the wiring of a neural circuit shape its activity? Using detailed anatomical data from the MICrONS mouse visual cortex dataset, I reconstructed a small circuit of 20 neurons, preserving their shapes and observed synaptic connections. The project explored how neuronal anatomy can inform computational simulations and examined the challenge of modelling inputs from the surrounding brain tissue.",
   "order": 1,
+  "keywords": [
+    "Connectomics",
+    "Biophysical Modelling",
+    "Neural Circuits"
+  ],
   "links": [
     {
-      "label": "View the repository",
-      "url": "https://github.com/BKrishna-Prasad/microns20-microcircuit",
-      "icon": "github"
-    }
-  ],
-  "credit": "Figures use data from the MICrONS Consortium (CC BY 4.0). The voltage traces show simulated responses under provisional model parameters.",
-  "sources": [
-    {
-      "label": "MICrONS data and citation policy",
-      "url": "https://www.microns-explorer.org/citation-policy"
-    },
-    {
-      "label": "Dataset paper",
-      "url": "https://doi.org/10.1038/s41586-025-08790-w"
-    },
-    {
-      "label": "CC BY 4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/"
+      "label": "View repository",
+      "icon": "github",
+      "url": "https://github.com/BKrishna-Prasad/microns20-microcircuit"
     }
   ],
   "figures": [
     {
-      "label": "Reconstruct",
+      "label": "Individual neuronal morphologies",
       "display": [
         {
-          "src": "/images/microns/structural-640.webp",
-          "width": 640,
-          "height": 404
-        },
+          "src": "/images/microns/01-neuron-morphologies.png",
+          "width": 2048,
+          "height": 1793
+        }
+      ],
+      "detail": {
+        "src": "/images/microns/01-neuron-morphologies.png",
+        "width": 2048,
+        "height": 1793
+      },
+      "alt": "Grid of twenty neuronal morphology projections with axons, dendrites, apical processes and somata.",
+      "caption": "XY projections of the 20 reconstructed mouse visual cortex neurons."
+    },
+    {
+      "label": "Spatial microcircuit reconstruction",
+      "display": [
         {
-          "src": "/images/microns/structural-full.webp",
+          "src": "/images/microns/02-spatial-microcircuit.png",
           "width": 1252,
           "height": 791
         }
       ],
       "detail": {
-        "src": "/images/microns/structural-full.webp",
+        "src": "/images/microns/02-spatial-microcircuit.png",
         "width": 1252,
         "height": 791
       },
-      "alt": "Oblique view of the 20 selected neurons, with coloured branching morphologies in MICrONS coordinates.",
-      "caption": "Reconstructed morphologies of 20 excitatory neurons in mouse V1.",
-      "source": {
-        "label": "Reconstruction figure",
-        "url": "https://github.com/BKrishna-Prasad/microns20-microcircuit/blob/22a056dfed66420a6429de6afc4ecf5c70b2994e/results/figures/MICrONS20_structural_microcircuit.png"
-      }
+      "alt": "Three-dimensional plot of the twenty reconstructed neurons and soma positions, with layer labels.",
+      "caption": "Three-dimensional arrangement of the 20 reconstructed neurons in MICrONS coordinates."
     },
     {
-      "label": "Connect",
-      "display": [
-        {
-          "src": "/images/microns/recurrent-connectivity.webp",
-          "width": 950,
-          "height": 800
-        }
-      ],
-      "detail": {
-        "src": "/images/microns/recurrent-connectivity.webp",
-        "width": 950,
-        "height": 800
-      },
-      "alt": "Directed graph of recurrent synapses among the selected neurons, positioned in MICrONS coordinates.",
-      "caption": "Observed recurrent connections within the selected microcircuit.",
-      "source": {
-        "label": "Connectivity figure",
-        "url": "https://github.com/BKrishna-Prasad/microns20-microcircuit/blob/22a056dfed66420a6429de6afc4ecf5c70b2994e/results/figures/Directed_recurrent_graph_MICrONS_coordinates.png"
-      }
-    },
-    {
-      "label": "Simulate",
+      "label": "Neural simulation",
       "display": [
         {
           "src": "/images/microns/recurrent-voltage.webp",
@@ -87,12 +64,27 @@
         "width": 1190,
         "height": 790
       },
-      "alt": "Plots of simulated voltage over time for the stimulated source neuron and recurrent targets.",
-      "caption": "Simulated membrane voltages for the stimulated neuron and recurrent targets.",
+      "alt": "Membrane voltage traces for a stimulated neuron and direct recurrent targets.",
+      "caption": "Simulated membrane voltages of the stimulated neuron and its recurrent targets.",
       "source": {
         "label": "Simulation figure",
         "url": "https://github.com/BKrishna-Prasad/microns20-microcircuit/blob/22a056dfed66420a6429de6afc4ecf5c70b2994e/results/figures/recurrent_source_targets_voltage.png"
       }
+    }
+  ],
+  "credit": "Figures use data from the MICrONS Consortium (CC BY 4.0).",
+  "sources": [
+    {
+      "label": "MICrONS Explorer",
+      "url": "https://www.microns-explorer.org/"
+    },
+    {
+      "label": "Dataset paper",
+      "url": "https://doi.org/10.1038/s41586-025-08790-w"
+    },
+    {
+      "label": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
   ]
 }

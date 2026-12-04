@@ -1,0 +1,54 @@
+{
+  "title": "Exploring Biologically Inspired Learning Algorithms",
+  "context": "NeuroAI & machine learning · 2025",
+  "summary": "Artificial neural networks predominantly learn through backpropagation, but how might learning occur in biological neural circuits? I compared backpropagation with alternative learning approaches, including predictive coding and Forward-Forward. Beyond comparing task performance, I explored whether different learning mechanisms lead networks to develop different internal representations of the same information.",
+  "order": 2,
+  "keywords": [
+    "NeuroAI",
+    "Learning Algorithms",
+    "Neural Representations"
+  ],
+  "links": [
+    {
+      "label": "View repository",
+      "icon": "github",
+      "url": "https://github.com/BKrishna-Prasad/biological-learning-benchmarks"
+    }
+  ],
+  "figures": [
+    {
+      "label": "Learned representations",
+      "display": [
+        {
+          "src": "/images/learning/01-representational-geometry.png",
+          "width": 1600,
+          "height": 1632
+        }
+      ],
+      "detail": {
+        "src": "/images/learning/01-representational-geometry.png",
+        "width": 1600,
+        "height": 1632
+      },
+      "alt": "Six-panel figure comparing hidden-layer PCA embeddings and correlation dissimilarity matrices for backpropagation, Forward-Forward and predictive coding.",
+      "caption": "PCA projections and representational dissimilarity matrices for backpropagation, Forward-Forward and predictive coding."
+    },
+    {
+      "label": "Learning and task performance",
+      "display": [
+        {
+          "src": "/images/learning/02-learning-performance.png",
+          "width": 2048,
+          "height": 693
+        }
+      ],
+      "detail": {
+        "src": "/images/learning/02-learning-performance.png",
+        "width": 2048,
+        "height": 693
+      },
+      "alt": "Three-panel MNIST benchmark plot showing accuracy versus exposure, accuracy versus training time, and test accuracy bars.",
+      "caption": "MNIST learning curves by training exposure and time, with test accuracy across three seeds."
+    }
+  ]
+}

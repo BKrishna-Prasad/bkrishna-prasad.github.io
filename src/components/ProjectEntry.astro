@@ -5,28 +5,115 @@ import ResearchFigure from './ResearchFigure.astro';
 
 interface Props { project: CollectionEntry<'work'> }
 const { project } = Astro.props;
-const { title, context, summary, links, figures, featured, credit, sources } = project.data;
+const { title, context, summary, keywords, links, figures, order, credit, sources } = project.data;
+const credits = [...sources, ...figures.flatMap(({ source }) => source ? [source] : [])];
+const uniqueCredits = credits.filter(({ url }, index) => credits.findIndex(source => source.url === url) === index);
 ---
 
-<article class:list={['project', { featured }]}>
+<article class="project" id={project.id} aria-labelledby={`${project.id}-title`}>
   <header class="project-heading">
     <p class="metadata">{context}</p>
-    <h2>{title}</h2>
+    <h2 id={`${project.id}-title`}>{title}</h2>
   </header>
-  <div class="project-copy">
-    <p class="project-summary">{summary}</p>
-    <ul class="project-links" role="list">
-      {links.map(({ label, url, icon }) => <li><a class="icon-action" href={url}><Icon name={icon} />{label}</a></li>)}
-    </ul>
+  <div class="project-row">
+    <ResearchFigure figures={figures} featured={order === 0} />
+    <div class="project-copy">
+      <p class="project-summary">{summary}</p>
+      <ul class="project-keywords" aria-label="Keywords" role="list">
+        {keywords.map(keyword => <li>{keyword}</li>)}
+      </ul>
+      {links.length > 0 && (
+        <ul class="project-links" aria-label="Resources" role="list">
+          {links.map(({ label, url, icon, noreferrer }) => {
+            const pdf = icon === 'file-pdf';
+            const rel = noreferrer ? 'noopener noreferrer' : 'noopener';
+            return (
+              <li>
+                <a class="icon-action" href={url} target={pdf ? '_blank' : undefined}
+                  rel={pdf ? rel : undefined} aria-label={pdf ? `${label} (PDF, opens in a new tab)` : undefined}>
+                  <Icon name={icon} size={18} />{label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {(credit || uniqueCredits.length > 0) && (
+        <details class="figure-credits">
+          <summary>Figure credits</summary>
+          {credit && <p>{credit}</p>}
+          {uniqueCredits.length > 0 && (
+            <ul role="list">
+              {uniqueCredits.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
+            </ul>
+          )}
+        </details>
+      )}
+    </div>
   </div>
-  <div class="project-figures">
-    {figures.map((figure) => <ResearchFigure figure={figure} featured={featured} />)}
-  </div>
-  <details class="figure-credits">
-    <summary>Figure credits</summary>
-    <p>{credit}</p>
-    <ul>
-      {[...sources, ...figures.map(({ source }) => source)].map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
-    </ul>
-  </details>
 </article>
+
+<style>
+  .project { --research-stack-reserve: clamp(1.25rem, 2.6vw, 2.125rem); min-inline-size: 0; }
+
+  .project + .project {
+    margin-block-start: clamp(2rem, 4.2vw, 3.35rem);
+    padding-block-start: clamp(1.65rem, 3.2vw, 2.6rem);
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .project-heading h2 {
+    color: var(--editorial-heading);
+    font-size: clamp(1.44rem, 2.55vw, 2.15rem);
+    line-height: 1.18;
+    text-wrap: pretty;
+  }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.2rem, 3.8vw, 3.25rem);
+    margin-block-start: clamp(.6rem, .95vw, .9rem);
+  }
+
+  .project-row > :global(.research-gallery) { inline-size: min(100%, 44rem); }
+  .project-copy { min-inline-size: 0; }
+  .project-summary { max-inline-size: 62ch; line-height: 1.72; }
+
+  .project-keywords, .project-links, .figure-credits ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .42rem .55rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-keywords { margin-block-start: 1rem; }
+  .project-keywords li {
+    padding: .19rem .65rem;
+    border-radius: 999px;
+    background: var(--keyword-paper);
+    color: var(--keyword-ink);
+    box-shadow: inset 0 0 0 1px var(--keyword-border);
+    font-size: .82rem;
+  }
+
+  .project-links { margin-block-start: 1.1rem; }
+  .project-links .icon-action { gap: .5rem; padding-inline: .72rem; border-radius: .42rem; }
+  .project-links :global(img) { flex: none; inline-size: 18px; block-size: 18px; object-fit: contain; }
+  :global(html[data-theme='night']) .project-links :global(img) { padding: 0; background: none; filter: invert(1); }
+
+  .figure-credits { margin-block-start: .6rem; color: var(--muted); font-size: .83rem; }
+  .figure-credits summary { inline-size: fit-content; padding-block: .5rem; cursor: pointer; }
+  .figure-credits p { max-inline-size: 61ch; margin-block-end: .4rem; }
+  .figure-credits ul { column-gap: .8rem; }
+
+  @media (min-width: 68rem) {
+    .project-row {
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+      column-gap: calc(clamp(2rem, 3.8vw, 3.25rem) - var(--research-stack-reserve));
+    }
+    .project-copy { padding-block-start: var(--research-stack-reserve, 2rem); }
+  }
+</style>

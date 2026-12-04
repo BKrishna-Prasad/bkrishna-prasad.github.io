@@ -1,56 +1,43 @@
 # Krishna Prasad Bhavaraju
 
-Personal research portfolio with an interactive energy landscape, selected projects, photography and music. Astro builds a static site for GitHub Pages. Three.js renders the landscape and a classical Hopfield network computes memory recall.
+[bkrishna-prasad.github.io](https://bkrishna-prasad.github.io/) is a personal portfolio for computational neuroscience, selected research, photography and music. Astro generates the static site. TypeScript, SVG and CSS power the interactive Snowline homepage, river journey and shared galleries.
 
-## Run locally
+## Local development
 
-Use Node.js 24 LTS and npm. The server listens on `127.0.0.1`.
+Use Node.js 24 LTS and npm. Run these commands from the repository root.
 
 ```sh
 npm ci
 npm run dev
+# In another terminal:
 npm test
 npm run build
 npm run preview
 ```
 
-Run the development and production preview commands in separate terminals. Astro writes the production build to `dist/`.
+Both servers bind to `127.0.0.1`. The production build goes to `dist/`. GitHub Actions tests and builds `main` for GitHub Pages.
 
-## Update the portfolio
+## Structure and content
 
-| Edit | File or folder |
+- `src/pages/`, `src/layouts/` and `src/components/` define routes, the shared shell and reusable interface elements.
+- `src/snowline/` contains the terrain profile, Hopfield model, rider playback and homepage artwork.
+- `src/content/` holds the biography, career milestones, project entries and photography collections.
+- `public/` holds directly served assets. `test/` holds automated checks.
+
+| To update | Edit |
 | --- | --- |
-| Name, descriptor, navigation, professional links, illustration and video | [Site settings](src/config/site.ts) |
-| About introduction | [About Markdown](src/content/about.md) |
-| Project titles, descriptions, actions, captions and credits | [Work entries](src/content/work/) |
-| Scientific image files | [Public images](public/images/) |
-| Colours, fonts, spacing and transitions | [Design tokens](src/styles/theme.css) |
-| Terrain geometry and starting camera view | [Terrain settings](src/landscape/terrain.ts) |
-| Stored memories and computed energy | [Hopfield model](src/hopfield/model.mjs) |
+| Name, tagline, navigation, profile links, artwork or performance | [`src/config/site.ts`](src/config/site.ts) |
+| Biography | [`src/content/about.md`](src/content/about.md) |
+| Career milestones and logos | [`src/content/journey.json`](src/content/journey.json), [`src/config/journey-logos.ts`](src/config/journey-logos.ts) and `public/images/about/journey/` |
+| Research projects, figures and document links | [`src/content/work/`](src/content/work/), `public/images/` and `public/documents/` |
+| Colours, type and spacing | [`src/styles/theme.css`](src/styles/theme.css) |
 
-For a new research figure, put the web image in its project folder and update the JSON entry. Supply dimensions, alt text, a caption and a link to the original. For small labels use a larger image in `detail`. To link to a poster, put the approved PDF in `public/documents/` and add a `file-pdf` link to the project JSON.
+Add a project as a new JSON entry in `src/content/work/`. Set its `order` and use an existing entry for the figure, caption and link fields. Add approved figures and downloadable PDFs to the matching asset directories.
 
-### Photography
+Photography collections are discovered in [`src/content/photography/`](src/content/photography/). Each location folder needs a `collection.json` and web-ready images. Set the cover with the `cover` filename and edit each image's `caption` and `alt` separately under `photos`. Matching images in `previews/` provide smaller stack assets. Export both sizes without GPS, EXIF or XMP metadata.
 
-Create a folder such as `src/content/photography/london/` with web-ready images and a `collection.json` file. Use lowercase, hyphenated image filenames ending in `.jpg`, `.jpeg`, `.webp`, `.png` or `.avif`. Files are discovered in filename order with the specified cover shown first. Put smaller copies for the stack in a \`previews/\` subfolder using the same filenames. Export public copies without EXIF or GPS metadata.
+## Copyright and credits
 
-```json
-{
-  "title": "London",
-  "cover": "tower-bridge.webp",
-  "photos": {
-    "tower-bridge.webp": {
-      "alt": "Tower Bridge seen across the Thames",
-      "caption": "Tower Bridge"
-    }
-  }
-}
-```
+© 2026 Krishna Prasad Bhavaraju. All rights reserved where applicable. Third-party libraries, publications, datasets, artwork and other credited materials remain subject to their respective licences and rights holders.
 
-### Interactive homepage
-
-The ball follows the local slope of an illustrative heightfield. The memory experiment updates a twelve-unit recurrent network and computes each energy value from the binary state and the trained weights. **States and energy** shows the recall trace. The nested editor accepts custom inputs and shows which unit was updated. Stable states can settle outside the three stored memories.
-
-Direct navigation works without JavaScript. The memory experiment also works with the static terrain fallback when WebGL is unavailable. Tests verify all 4,096 network inputs, downhill terrain paths and local project assets.
-
-[Font Awesome Free icon licence](public/icons/font-awesome-license.txt)
+Scientific figure and artwork credits accompany the relevant content. The [Virtual Reality Lab](https://virtualrealitylab.netlify.app/) mark is credited under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). See also the [Font Awesome Free icon licence](public/icons/font-awesome-license.txt).

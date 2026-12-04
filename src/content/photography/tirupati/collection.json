@@ -1,0 +1,28 @@
+{
+  "title": "Tirupati, India",
+  "cover": "tirupati-01.jpg",
+  "photos": {
+    "tirupati-01.jpg": {
+      "alt": "A temple entrance tower and courtyard seen between ceremonial lamps.",
+      "caption": "Sri Venkateswara Temple, Tirumala",
+      "order": 0,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "tirupati-02.jpg": {
+      "alt": "A golden pavilion in a temple tank beneath a cloudy sky.",
+      "caption": "Swami Pushkarini, Tirumala",
+      "order": 1,
+      "width": 2400,
+      "height": 1350,
+      "preview": {
+        "width": 800,
+        "height": 450
+      }
+    }
+  }
+}

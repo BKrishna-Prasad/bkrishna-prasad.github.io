@@ -1,0 +1,89 @@
+---
+import career from '../../content/journey.json';
+import { journeyLogos } from '../../config/journey-logos';
+import ProfileLinks from '../ProfileLinks.astro';
+import JourneyDetails from './JourneyDetails.astro';
+import RiverLandscape from './RiverLandscape.astro';
+import { riverViewBox } from './river-geometry.mjs';
+import './journey.css';
+
+const { width, height } = riverViewBox;
+const stations = career.map(experience => {
+  const { x, y, side, reach, shift = 0 } = experience.position;
+  return {
+    experience,
+    pinX: x,
+    pinY: y,
+    labelX: x + shift,
+    labelY: y + (side === 'below' ? reach : -reach),
+  };
+});
+---
+
+<section class="journey" aria-labelledby="journey-title" data-journey data-motion-active="false">
+  <div class="journey-heading">
+    <h1 class="editorial-section-title" id="journey-title">My journey</h1>
+    <ProfileLinks />
+  </div>
+  <p class="journey-pan-hint" id="journey-pan-hint">Scroll sideways to follow the river <span aria-hidden="true">→</span></p>
+  <div class="journey-pan" data-journey-pan tabindex="0" role="region" aria-label="Journey along the river">
+    <div class="journey-scene" style={`--scene-aspect: ${width} / ${height}`}>
+      <RiverLandscape />
+      <svg class="journey-callouts" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+        {stations.map(({ pinX, pinY, labelX, labelY }) => (
+          <g>
+            <path d={`M${pinX} ${pinY} L${labelX} ${labelY}`} fill="none" />
+            <circle cx={pinX} cy={pinY} r="3.3" />
+          </g>
+        ))}
+      </svg>
+      <ol class="journey-stations" role="list">
+        {stations.map(({ experience, labelX, labelY }) => {
+          const { id, org, label, shortOrg, position } = experience;
+          const logo = journeyLogos[id];
+          const detailId = `station-${id}-details`;
+          return (
+            <li class:list={['journey-station', { 'journey-station--with-logo': logo }]} data-journey-station={id} data-side={position.side}
+              style={`--label-x: ${labelX * 100 / width}%; --label-y: ${labelY * 100 / height}%`}>
+              <details name="career-journey">
+                <summary class="journey-station__summary" data-journey-summary aria-label={`${org} — ${label}`} aria-controls={detailId}>
+                  {logo && <span class="journey-station__mark">
+                    <img src={logo.src} alt="" width={logo.width} height={logo.height} decoding="async" />
+                  </span>}
+                  <span class="journey-station__label">
+                    <strong>{shortOrg}</strong>
+                    <span>{label}</span>
+                  </span>
+                </summary>
+                <div class="journey-detail" id={detailId} data-journey-detail>
+                  <JourneyDetails experience={experience} />
+                </div>
+              </details>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+  <div class="journey-support">
+    <details class="journey-list">
+      <summary>Read the journey as a list</summary>
+      <ol role="list">
+        {career.map(experience => (
+          <li>
+            <details name="career-journey-list">
+              <summary><strong>{experience.shortOrg}</strong> · {experience.label}</summary>
+              <div class="journey-list__detail"><JourneyDetails experience={experience} /></div>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </details>
+    <p class="journey-logo-credit">Institutional logos belong to their respective organisations and identify academic and professional affiliations.</p>
+  </div>
+</section>
+
+<script>
+  import { mountJourney } from './journey-interactions';
+  document.querySelectorAll<HTMLElement>('[data-journey]').forEach(mountJourney);
+</script>

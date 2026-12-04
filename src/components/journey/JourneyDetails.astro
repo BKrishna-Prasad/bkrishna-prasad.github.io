@@ -1,0 +1,36 @@
+---
+interface Props {
+  experience: {
+    org: string;
+    role: string;
+    start: string;
+    end: string | null;
+    dateLabel?: string;
+    description: string;
+    institutionNote?: string;
+    url: string;
+    shortOrg: string;
+    projectUrl?: string;
+  };
+}
+
+const { org, role, start, end, dateLabel, description, institutionNote, url, shortOrg, projectUrl } = Astro.props.experience;
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthLabel = (date: string, includeYear = true) =>
+  `${months[Number(date.slice(5)) - 1]}${includeYear ? ` ${date.slice(0, 4)}` : ''}`;
+const rangeEnd = end && end !== start ? end : undefined;
+const singleYear = start.slice(0, 4) === rangeEnd?.slice(0, 4);
+---
+
+<p class="journey-detail__title">{org}</p>
+<p class="journey-detail__role">{role}</p>
+<p class="journey-detail__date">
+  {dateLabel ?? <><time datetime={start}>{monthLabel(start, !singleYear)}</time>
+    {rangeEnd && <> – <time datetime={rangeEnd}>{monthLabel(rangeEnd)}</time></>}</>}
+</p>
+<p class="journey-detail__description">{description}</p>
+{institutionNote && <p class="journey-detail__note">{institutionNote}</p>}
+<div class="journey-detail__links">
+  <a href={url}>Visit {shortOrg}</a>
+  {projectUrl && <a href={projectUrl}>Project repository</a>}
+</div>

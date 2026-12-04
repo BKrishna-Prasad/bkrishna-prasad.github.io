@@ -1,0 +1,39 @@
+{
+  "title": "Spiti, India",
+  "cover": "spiti-01.jpg",
+  "photos": {
+    "spiti-01.jpg": {
+      "alt": "Snow-covered mountains above a forested valley and a stone roof.",
+      "caption": "Himalayan mountains",
+      "order": 0,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "spiti-02.jpg": {
+      "alt": "Snow-covered mountain ranges viewed from an aircraft window.",
+      "caption": "Above the mountains",
+      "order": 1,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "spiti-03.jpg": {
+      "alt": "A tall waterfall between rocky mountain slopes.",
+      "caption": "A mountain waterfall",
+      "order": 2,
+      "width": 1080,
+      "height": 2400,
+      "preview": {
+        "width": 360,
+        "height": 800
+      }
+    }
+  }
+}

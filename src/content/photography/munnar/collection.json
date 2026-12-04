@@ -1,0 +1,39 @@
+{
+  "title": "Munnar, India",
+  "cover": "munnar-01.jpg",
+  "photos": {
+    "munnar-01.jpg": {
+      "alt": "A hillside building overlooking clouds and distant hills.",
+      "caption": "Munnar above the clouds",
+      "order": 0,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "munnar-02.jpg": {
+      "alt": "A waterfall on a green rocky hillside, framed by foliage.",
+      "caption": "Waterfalls of Munnar",
+      "order": 1,
+      "width": 2400,
+      "height": 1149,
+      "preview": {
+        "width": 800,
+        "height": 383
+      }
+    },
+    "munnar-03.jpg": {
+      "alt": "An elephant standing among trees.",
+      "caption": "An elephant in Munnar",
+      "order": 2,
+      "width": 2400,
+      "height": 1149,
+      "preview": {
+        "width": 800,
+        "height": 383
+      }
+    }
+  }
+}

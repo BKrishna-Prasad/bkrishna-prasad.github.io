@@ -1,25 +1,28 @@
 ---
 import '../styles/theme.css';
 import '../styles/portfolio.css';
+import '../styles/navigation.css';
 import { site } from '../config/site';
+import SitePreferences from '../components/SitePreferences.astro';
+import { preferencesScript } from '../lib/site-preferences.mjs';
 
 interface Props {
   title?: string;
   description?: string;
-  tone?: 'personal';
   canonicalPath?: string;
 }
 
-const { title, description = site.description, tone, canonicalPath = Astro.url.pathname } = Astro.props;
+const { title, description = site.description, canonicalPath = Astro.url.pathname } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site) : undefined;
 ---
 
 <!doctype html>
-<html lang="en-GB" data-tone={tone}>
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={preferencesScript}></script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -32,5 +35,6 @@ const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site) : undefined
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
+    {canonicalPath === '/' && <SitePreferences placement="home" />}
   </body>
 </html>

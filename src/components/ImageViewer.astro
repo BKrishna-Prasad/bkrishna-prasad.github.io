@@ -1,17 +1,75 @@
-<dialog class="image-viewer" data-image-viewer aria-labelledby="image-viewer-title">
+---
+import Icon from './Icon.astro';
+
+interface Props { variant?: 'photo' | 'research' }
+const { variant = 'photo' } = Astro.props;
+const research = variant === 'research';
+---
+
+<dialog class:list={['image-viewer', `image-viewer--${variant}`]} data-image-viewer={variant}
+  aria-labelledby="image-viewer-title" aria-describedby={!research ? 'image-viewer-caption' : undefined}>
   <div class="viewer-bar">
-    <h2 id="image-viewer-title" data-viewer-title>Image viewer</h2>
-    <button type="button" data-viewer-close autofocus>Close <span aria-hidden="true">×</span></button>
+    {research ? (
+      <h2 id="image-viewer-title" data-viewer-title>Image viewer</h2>
+    ) : (
+      <div class="photo-viewer__identity">
+        <h2 id="image-viewer-title" data-viewer-title>Photo gallery</h2>
+        <span class="photo-viewer__position" data-viewer-count aria-hidden="true"></span>
+      </div>
+    )}
+    <button type="button" data-viewer-close aria-label={research ? 'Close viewer' : 'Close photo gallery'} autofocus>
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="m4.5 4.5 11 11m0-11-11 11" />
+      </svg>
+    </button>
   </div>
-  <figure>
-    <img data-viewer-image alt="" />
-    <figcaption data-viewer-caption></figcaption>
-  </figure>
-  <div class="viewer-controls" data-viewer-controls hidden>
-    <button type="button" data-viewer-previous aria-label="Previous photo">←</button>
-    <span data-viewer-count aria-live="polite"></span>
-    <button type="button" data-viewer-next aria-label="Next photo">→</button>
-  </div>
+  {research ? (
+    <Fragment>
+      <figure>
+        <div class="research-viewer__plate" data-viewer-swipe>
+          <img data-viewer-image alt="" />
+        </div>
+        <figcaption data-viewer-caption></figcaption>
+      </figure>
+      <div class="research-viewer__footer">
+        <div class="viewer-controls" data-viewer-controls hidden>
+          <button type="button" data-viewer-previous aria-label="Previous figure">
+            <Icon name="chevron-right" size={14} />
+          </button>
+          <span data-viewer-count aria-hidden="true"></span>
+          <button type="button" data-viewer-next aria-label="Next figure">
+            <Icon name="chevron-right" size={14} />
+          </button>
+        </div>
+        <a class="research-viewer__original" data-viewer-original target="_blank" rel="noopener"
+          aria-label="Open full-size figure in a new tab">
+          <Icon name="expand" size={15} /> Full size
+        </a>
+        <span class="research-viewer__announcement" data-viewer-announcement role="status"></span>
+      </div>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <div class="photo-viewer__mat" data-viewer-swipe>
+        <img data-viewer-image alt="" />
+      </div>
+      <div class="photo-viewer__footer">
+        <div class="photo-viewer__caption">
+          <p id="image-viewer-caption" data-viewer-caption></p>
+          <a class="photo-viewer__credit" data-viewer-credit target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+        <div class="viewer-controls photo-viewer__controls" data-viewer-controls hidden>
+          <button type="button" data-viewer-previous aria-label="Previous photo">
+            <Icon name="chevron-right" size={14} />
+          </button>
+          <button type="button" data-viewer-next aria-label="Next photo">
+            <Icon name="chevron-right" size={14} />
+          </button>
+        </div>
+      </div>
+      <span class="viewer-announcement" data-viewer-announcement role="status"></span>
+    </Fragment>
+  )}
 </dialog>
 
 <script>
@@ -20,8 +78,15 @@
     const title = dialog.querySelector<HTMLElement>('[data-viewer-title]')!;
     const image = dialog.querySelector<HTMLImageElement>('[data-viewer-image]')!;
     const caption = dialog.querySelector<HTMLElement>('[data-viewer-caption]')!;
+    const credit = dialog.querySelector<HTMLAnchorElement>('[data-viewer-credit]');
+    const close = dialog.querySelector<HTMLButtonElement>('[data-viewer-close]');
     const count = dialog.querySelector<HTMLElement>('[data-viewer-count]')!;
     const controls = dialog.querySelector<HTMLElement>('[data-viewer-controls]')!;
+    const original = dialog.querySelector<HTMLAnchorElement>('[data-viewer-original]');
+    const announcement = dialog.querySelector<HTMLElement>('[data-viewer-announcement]');
+    const swipeTarget = dialog.querySelector<HTMLElement>('[data-viewer-swipe]')!;
+    const photoGallery = dialog.dataset.imageViewer === 'photo';
+    let galleryTitle: string | undefined;
     let opener: HTMLAnchorElement | null = null;
     let photos: HTMLAnchorElement[] = [];
     let current = 0;
@@ -30,10 +95,26 @@
       const photo = photos[current];
       image.src = photo.href;
       image.alt = photo.dataset.alt ?? photo.querySelector('img')?.alt ?? '';
-      title.textContent = photo.dataset.title ?? 'Image viewer';
+      title.textContent = (photoGallery ? galleryTitle : undefined) ?? photo.dataset.title ?? 'Image viewer';
       caption.textContent = photo.dataset.caption ?? '';
+      if (photoGallery) caption.hidden = !caption.textContent;
+      if (credit) {
+        const { credit: label, creditUrl } = photo.dataset;
+        const hasLink = Boolean(label && creditUrl?.startsWith('https://'));
+        if (!hasLink && document.activeElement === credit) close?.focus({ preventScroll: true });
+        credit.textContent = label ?? '';
+        credit.hidden = !label;
+        if (hasLink) credit.href = creditUrl!;
+        else credit.removeAttribute('href');
+      }
       controls.hidden = photos.length < 2;
       count.textContent = `${current + 1} / ${photos.length}`;
+      if (original) original.href = photo.href;
+      if (announcement && photos.length > 1) {
+        const slideName = photoGallery ? 'Photo' : 'Figure';
+        const label = photoGallery ? caption.textContent || title.textContent : title.textContent;
+        announcement.textContent = `${slideName} ${current + 1} of ${photos.length}. ${label}`;
+      }
     };
     const move = (step: number) => {
       if (photos.length < 2) return;
@@ -42,42 +123,224 @@
     };
 
     document.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (dialog.open || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const trigger = (event.target as Element).closest<HTMLAnchorElement>('a[data-enlarge], a[data-gallery-open]');
       if (!trigger) return;
-      const gallery = trigger.closest('[data-gallery]');
+      const gallery = trigger.closest<HTMLElement>('[data-gallery]');
       photos = gallery ? [...gallery.querySelectorAll<HTMLAnchorElement>('a[data-enlarge]')] : [trigger];
       if (!photos.length) return;
       event.preventDefault();
       opener = trigger;
+      galleryTitle = gallery?.dataset.galleryTitle;
       current = Math.max(0, photos.indexOf(trigger));
       show();
       dialog.showModal();
     });
-    dialog.querySelector('[data-viewer-close]')?.addEventListener('click', () => dialog.close());
+    close?.addEventListener('click', () => dialog.close());
     dialog.querySelector('[data-viewer-previous]')?.addEventListener('click', () => move(-1));
     dialog.querySelector('[data-viewer-next]')?.addEventListener('click', () => move(1));
     dialog.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      if (photos.length > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
         event.preventDefault();
         move(event.key === 'ArrowLeft' ? -1 : 1);
       }
+      if (event.key === 'Tab') {
+        const focusable = [...dialog.querySelectorAll<HTMLElement>('button, a[href]')].filter((element) => element.getClientRects().length);
+        const edge = event.shiftKey ? focusable.at(0) : focusable.at(-1);
+        if (document.activeElement !== edge) return;
+        event.preventDefault();
+        (event.shiftKey ? focusable.at(-1) : focusable.at(0))?.focus();
+      }
     });
-    let touchX: number | undefined;
-    image.addEventListener('pointerdown', (event) => { touchX = event.pointerType === 'touch' ? event.clientX : undefined; });
-    image.addEventListener('pointerup', (event) => {
-      if (touchX !== undefined && Math.abs(event.clientX - touchX) > 45) move(event.clientX < touchX ? 1 : -1);
-      touchX = undefined;
+    let touch: { id: number; x: number; y: number } | undefined;
+    swipeTarget.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) {
+        touch = undefined;
+        return;
+      }
+      touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
     });
-    image.addEventListener('pointercancel', () => { touchX = undefined; });
+    swipeTarget.addEventListener('pointerup', (event) => {
+      if (touch?.id !== event.pointerId) return;
+      const dx = event.clientX - touch.x;
+      const dy = event.clientY - touch.y;
+      touch = undefined;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 1.35 * Math.abs(dy)) move(dx < 0 ? 1 : -1);
+    });
+    swipeTarget.addEventListener('pointercancel', () => { touch = undefined; });
     dialog.addEventListener('click', (event) => { if (event.target === dialog) {
       const bounds = dialog.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     } });
     dialog.addEventListener('close', () => {
       image.removeAttribute('src');
+      if (announcement) announcement.textContent = '';
+      touch = undefined;
       opener?.focus({ preventScroll: true });
       opener = null;
     });
+    window.addEventListener('pagehide', () => {
+      if (!dialog.open) return;
+      opener = null;
+      dialog.close();
+    });
   }
 </script>
+
+<style>
+  .image-viewer--research {
+    width: min(calc(100% - 1.5rem), 76rem);
+    max-height: calc(100dvh - 1.5rem);
+    padding: clamp(.65rem, 1.6vw, 1.12rem);
+    box-shadow: var(--frame-shadow);
+  }
+  .image-viewer--research .viewer-bar { margin-block-end: .65rem; }
+  .image-viewer--research .viewer-bar h2 { margin: 0; }
+  .image-viewer--research figure { margin: 0; }
+  .research-viewer__plate {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: clamp(.22rem, 1vw, .65rem);
+    border: 1px solid var(--rule);
+    border-radius: var(--frame-radius);
+    background: var(--figure-paper);
+    touch-action: pan-y pinch-zoom;
+  }
+  .research-viewer__plate img[data-viewer-image] {
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    max-height: min(72dvh, calc(100dvh - 10rem));
+  }
+  .image-viewer--research figcaption {
+    padding: .55rem 0;
+    font-size: .85rem;
+    line-height: 1.45;
+  }
+  .research-viewer__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem .7rem;
+    flex-wrap: wrap;
+  }
+  .research-viewer__footer .viewer-controls { margin: 0; }
+  .research-viewer__footer .viewer-controls[hidden] { display: none; }
+  .research-viewer__footer [data-viewer-count] {
+    min-width: 2.35rem;
+    color: var(--muted);
+    font-size: .84rem;
+    text-align: center;
+  }
+  .image-viewer--research button,
+  .research-viewer__original {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: .38rem;
+    touch-action: manipulation;
+  }
+  .research-viewer__original {
+    min-height: 2.75rem;
+    margin-inline-start: auto;
+    padding-inline: .6rem;
+    gap: .45rem;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    background: var(--control-paper);
+    font-size: .8rem;
+    text-decoration: none;
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+  .image-viewer--research button:hover, .research-viewer__original:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .image-viewer--research [data-viewer-previous] :global(img) { transform: rotate(180deg); }
+  :global(html[data-theme='night']) .image-viewer--research :is(button, .research-viewer__original) :global(img) { filter: invert(1); }
+  .research-viewer__announcement, .viewer-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .image-viewer--photo {
+    width: min(calc(100% - 1.5rem), 69rem);
+    max-height: calc(100dvh - 1.5rem);
+    padding: clamp(.65rem, 1.5vw, 1.1rem);
+    box-shadow: var(--frame-shadow);
+  }
+  .photo-viewer__identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .2rem .75rem;
+    min-width: 0;
+  }
+  .photo-viewer__position {
+    color: var(--muted);
+    font-size: .82rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .photo-viewer__mat {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    height: min(68dvh, 45rem, 100vw);
+    padding: clamp(.22rem, 1.3vw, .7rem);
+    border: 1px solid var(--rule);
+    border-radius: var(--frame-radius);
+    background: var(--plate-paper);
+    touch-action: pan-y pinch-zoom;
+  }
+  .photo-viewer__mat img[data-viewer-image] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    object-fit: contain;
+  }
+  .image-viewer--photo .viewer-bar { margin-block-end: .62rem; }
+  .image-viewer--photo button {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    border-radius: .38rem;
+    touch-action: manipulation;
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+  .image-viewer--photo button:is(:hover, :focus-visible) { background: var(--accent-soft); }
+  .image-viewer--photo [data-viewer-previous] :global(img) { transform: rotate(180deg); }
+  :global(html[data-theme='night']) .image-viewer--photo button :global(img) { filter: invert(1); }
+
+  .photo-viewer__footer {
+    display: flex;
+    align-items: center;
+    margin-block-start: .62rem;
+    gap: .55rem;
+  }
+  .photo-viewer__caption { min-width: 0; overflow-wrap: anywhere; }
+  .photo-viewer__caption p {
+    font-size: .85rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .photo-viewer__credit {
+    display: inline-block;
+    margin-block-start: .18rem;
+    font-size: .78rem;
+    line-height: 1.4;
+  }
+  .photo-viewer__controls {
+    flex: none;
+    margin: 0 0 0 auto;
+    gap: .4rem;
+  }
+</style>

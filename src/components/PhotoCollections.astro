@@ -1,28 +1,41 @@
 ---
 import Icon from './Icon.astro';
+import PersonalSectionHeading from './PersonalSectionHeading.astro';
 import { photographyCollections } from '../lib/photography';
 const collections = await photographyCollections();
 ---
 <section class="photography" aria-labelledby="photography-title">
-  <div class="personal-section-heading"><Icon name="camera" size={18} /><h2 id="photography-title">Photography</h2></div>
+  <PersonalSectionHeading id="photography-title" label="Photography" icon="camera" />
   {collections.length ? (
     <ul class="photo-collections" role="list">
-      {collections.map((collection) => (
-        <li class="photo-collection" data-gallery>
-          <a class="collection-cover" href={collection.photos[0].url} data-gallery-open>
+      {collections.map(({ id, title, description, photos }) => (
+        <li class="photo-collection" id={id} data-gallery data-gallery-title={title}>
+          <a class="collection-cover" href={photos[0].url} data-gallery-open>
             <span class="photo-stack" aria-hidden="true">
-              {collection.photos.slice(0, 3).reverse().map((photo) => <img src={photo.preview?.url ?? photo.url} alt="" loading="lazy" decoding="async" />)}
+              {photos.slice(0, 3).map((photo, index) => (
+                <img class={`photo-print photo-print--${index}`} src={photo.preview?.url ?? photo.url}
+                  width={photo.preview?.width ?? photo.width} height={photo.preview?.height ?? photo.height}
+                  alt="" loading="lazy" decoding="async" />
+              ))}
             </span>
             <span class="collection-label">
-              <strong>{collection.title}</strong><span>{collection.photos.length} photos <span aria-hidden="true">↗</span></span>
+              <strong>{title}</strong>
+              <span class="collection-count">{photos.length} {photos.length === 1 ? 'photo' : 'photos'}<Icon name="expand" size={12} /></span>
             </span>
           </a>
-          {collection.description && <p>{collection.description}</p>}
+          {description && <p>{description}</p>}
           <div hidden>
-            {collection.photos.map((photo) => (
-              <a href={photo.url} data-enlarge data-title={collection.title} data-alt={photo.alt} data-caption={photo.caption}>{photo.alt}</a>
+            {photos.map((photo) => (
+              <a href={photo.url} data-enlarge data-alt={photo.alt} data-caption={photo.caption}
+                data-credit={photo.credit} data-credit-url={photo.creditUrl}>{photo.caption}</a>
             ))}
           </div>
+          <noscript>
+            <details class="collection-fallback">
+              <summary>Browse photos</summary>
+              <ul>{photos.map(({ url, caption }, index) => <li><a href={url}>{caption || `Photo ${index + 1}`}</a></li>)}</ul>
+            </details>
+          </noscript>
         </li>
       ))}
     </ul>
@@ -30,3 +43,85 @@ const collections = await photographyCollections();
     <p>I’ll add location-based collections as I put together my photographs.</p>
   )}
 </section>
+
+<style>
+  .photography {
+    container-type: inline-size;
+    margin-block-start: clamp(1.65rem, 3.2vw, 2.65rem);
+    padding-block-start: clamp(1.15rem, 2.45vw, 1.8rem);
+    border-block-start: 1px solid var(--rule);
+  }
+  .photography > p { color: var(--muted); }
+  .photo-collections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.1rem, 2.25vw, 1.95rem) clamp(1rem, 2.5vw, 2.1rem);
+    padding: 0;
+    list-style: none;
+  }
+  .photo-collection { min-inline-size: 0; }
+  .photo-collection p { margin-block-start: .45rem; color: var(--muted); }
+  .collection-cover {
+    display: block;
+    color: var(--ink);
+    border-radius: .2rem;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .photo-stack {
+    position: relative;
+    display: block;
+    aspect-ratio: 1.56;
+    isolation: isolate;
+  }
+  .photo-print {
+    position: absolute;
+    inset: 9% auto auto 9%;
+    inline-size: 82%;
+    block-size: 79%;
+    object-fit: cover;
+    border: clamp(3px, .36vw, 5px) solid var(--figure-paper);
+    border-radius: .23rem;
+    background: var(--figure-paper);
+    box-shadow: 0 .25rem .75rem #15263338;
+    transform: translate(var(--print-x, 0), var(--print-y, 4%)) rotate(var(--print-angle, 0deg));
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .photo-print--0 { z-index: 2; }
+  .photo-print--1 { z-index: 1; --print-x: -5.5%; --print-y: -1%; --print-angle: -5deg; }
+  .photo-print--2 { --print-x: 5.5%; --print-y: -1%; --print-angle: 5deg; }
+  .collection-label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .45rem;
+    padding: .35rem .12rem .62rem;
+    border-block-end: 1px solid var(--rule);
+    line-height: 1.35;
+    transition: border-color var(--transition);
+  }
+  .collection-label strong { font-size: clamp(.9rem, 1.25vw, 1rem); font-weight: 650; overflow-wrap: anywhere; }
+  .collection-count { display: inline-flex; align-items: center; gap: .3rem; color: var(--muted); font-size: .81rem; white-space: nowrap; }
+  .collection-count :global(img) { opacity: .68; }
+  :global(html[data-theme='night']) .collection-count :global(img) { filter: invert(1); }
+  .collection-cover:is(:hover, :focus-visible, :active) .collection-label { border-color: var(--accent); }
+  .collection-fallback { margin-block: .55rem; font-size: .875rem; }
+  .collection-fallback summary { cursor: pointer; }
+
+  @container (min-width: 33rem) {
+    .photo-collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container (min-width: 62rem) {
+    .photo-collections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .collection-cover:focus-visible .photo-print--0 { --print-y: 1.5%; }
+    .collection-cover:focus-visible .photo-print--1 { --print-x: -8%; --print-y: -2%; --print-angle: -6.5deg; }
+    .collection-cover:focus-visible .photo-print--2 { --print-x: 8%; --print-y: -2%; --print-angle: 6.5deg; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .collection-cover:hover .photo-print--0 { --print-y: 1.5%; }
+    .collection-cover:hover .photo-print--1 { --print-x: -8%; --print-y: -2%; --print-angle: -6.5deg; }
+    .collection-cover:hover .photo-print--2 { --print-x: 8%; --print-y: -2%; --print-angle: 6.5deg; }
+  }
+</style>

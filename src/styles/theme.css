@@ -8,17 +8,21 @@
   --warm-stone: #e4e2d7;
   --accent: var(--muted-teal);
   --accent-soft: #edf2ee;
+  --keyword-paper: #dae5e9;
+  --keyword-border: #b8cdd5;
+  --keyword-ink: #284c5d;
   --rule: #d5dad2;
   --figure-paper: #fff;
+  --control-paper: #fff;
   --plate-paper: #f0ebe1;
-  --personal-paper: #f8f3e9;
   --frame-radius: .48rem;
   --frame-shadow: 0 .6rem 1.5rem #2b352c13;
-  --youtube-filter: invert(25%) sepia(62%) saturate(3411%) hue-rotate(345deg) brightness(89%) contrast(101%);
+  --youtube-mark: #b42730;
   --basin-about: #a35942;
   --basin-work: #3b6b72;
   --basin-personal: #69643c;
   --media-backdrop: #242927;
+  --viewer-backdrop: #202a27ba;
   --play-ink: #fff;
   --play-overlay: #202725df;
   --home-paper: var(--paper);
@@ -41,11 +45,35 @@
   --mono-font: 'Cascadia Mono', ui-monospace, Consolas, monospace;
   --page-width: 73rem;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --snowline-gutter: clamp(1rem, 4vw, 4.25rem);
+  --snowline-footer-inset: max(.75rem, calc(env(safe-area-inset-bottom, 0px) + .4rem));
   --section-space: clamp(2.5rem, 6vw, 5rem);
   --grid-gap: clamp(1.5rem, 5vw, 4.75rem);
   --text-width: 65ch;
   --transition: 160ms ease;
   --page-transition-duration: 180ms;
+}
+
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --paper: #192a3b;
+  --ink: #edf3f7;
+  --muted: #bfcdd7;
+  --muted-teal: #afcfda;
+  --rust: #ddb08c;
+  --warm-stone: #2f4151;
+  --accent-soft: #2b4253;
+  --keyword-paper: var(--accent-soft);
+  --keyword-border: transparent;
+  --keyword-ink: var(--accent);
+  --rule: #506477;
+  --control-paper: #25394a;
+  --youtube-mark: #ff797e;
+  --plate-paper: #243747;
+  --frame-shadow: 0 .6rem 1.5rem #0c17245e;
+  --media-backdrop: #1d2b3a;
+  --viewer-backdrop: #0e1a29cc;
+  --play-overlay: #213347e3;
 }
 
 @media (prefers-reduced-motion: reduce) {

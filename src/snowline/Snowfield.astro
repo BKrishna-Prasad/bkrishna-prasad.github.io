@@ -1,0 +1,223 @@
+---
+import { rideLine, terrainShape } from './profile.mjs';
+---
+
+<g class="snowfield-art">
+  <defs>
+    <linearGradient id="snowline-surface" x1="50%" y1="5%" x2="50%" y2="98%">
+      <stop class="frost-cloud" />
+      <stop class="frost-field" offset=".33" />
+      <stop class="frost-mid" offset=".68" />
+      <stop class="frost-foot" offset="1" />
+    </linearGradient>
+    <linearGradient id="snowline-wind-shade" x1="48%" y1="3%" x2="60%" y2="97%">
+      <stop class="frost-shadow" stop-opacity=".84" />
+      <stop class="frost-shadow" offset=".41" stop-opacity=".59" />
+      <stop class="frost-shadow" offset="1" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="snowline-drift-highlight" x1="61%" y1="0%" x2="36%" y2="100%">
+      <stop class="frost-highlight" stop-opacity=".55" />
+      <stop class="frost-highlight" offset=".43" stop-opacity=".25" />
+      <stop class="frost-highlight" offset="1" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="snowline-trench" x1="40%" y1="89%" x2="62%" y2="7%">
+      <stop class="frost-deep" stop-opacity=".40" />
+      <stop class="frost-deep" offset=".52" stop-opacity=".24" />
+      <stop class="frost-deep" offset="1" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="snowline-rim-tint" x1="3%" x2="100%">
+      <stop class="frost-highlight" stop-opacity=".35" />
+      <stop class="frost-highlight" offset=".38" stop-opacity=".55" />
+      <stop class="frost-highlight" offset="1" stop-opacity=".32" />
+    </linearGradient>
+    <clipPath id="snowline-terrain-clip">
+      <path d={terrainShape} pointer-events="none" />
+    </clipPath>
+    <linearGradient id="snowline-breeze" x1="0" x2="100%">
+      <stop stop-opacity=".06" />
+      <stop offset=".28" stop-opacity=".72" />
+      <stop offset=".7" />
+      <stop offset="1" stop-opacity=".76" />
+    </linearGradient>
+  </defs>
+
+  <path data-snowline-terrain d={terrainShape} fill="url(#snowline-surface)" />
+  <g clip-path="url(#snowline-terrain-clip)" pointer-events="none">
+    <!-- Downhill folds describe faces and runouts on the same continuous snowfield. -->
+    <g fill="url(#snowline-wind-shade)">
+      <path d="M-54 479 C17 481 34 444 76 404 C113 370 126 330 155 318 C147 364 127 404 131 443 C124 485 89 510 54 565 C30 623 -20 656 -58 685Z" />
+      <path d="M154 319 C195 363 221 423 253 441 C270 455 280 462 297 464 C273 475 251 489 255 518 C263 555 299 582 314 612 C266 595 234 576 216 547 C202 512 199 474 182 447 C170 409 161 362 154 319Z" />
+      <path d="M320 449 C342 456 352 474 366 494 C394 530 415 580 457 591 C423 594 402 622 402 648 C369 630 352 589 349 556 C349 523 325 484 320 449Z" />
+      <path d="M664 296 C628 325 605 370 584 401 C545 453 537 508 505 540 C481 567 460 590 421 603 C440 616 466 617 492 614 C543 606 571 568 614 557 C581 602 588 649 616 682 C608 632 652 581 641 521 C633 464 671 429 659 384 C653 357 661 326 664 296Z" />
+      <path d="M664 296 C679 329 693 350 715 369 C728 400 737 431 760 448 C788 472 815 467 844 488 C811 484 776 488 750 487 C733 493 727 504 738 535 C696 500 675 468 674 430 C686 396 663 376 662 343Z" />
+      <path d="M832 474 C888 512 910 647 959 684 C944 690 918 697 897 716 C861 707 833 689 825 668 C819 643 798 637 778 616 C826 623 851 648 887 654 C862 608 865 530 832 474Z" />
+      <path d="M1145 424 C1114 454 1107 516 1073 554 C1052 593 1056 638 1014 679 C1031 664 1048 668 1066 655 C1056 684 1064 716 1096 746 C1079 701 1105 672 1117 628 C1125 591 1123 559 1139 532 C1153 500 1139 460 1145 424Z" />
+      <path d="M1150 427 C1184 446 1196 496 1220 513 C1233 529 1255 528 1279 509 C1250 540 1258 566 1283 590 C1235 578 1200 566 1189 529 C1181 492 1169 459 1150 427Z" />
+      <path d="M1281 509 C1318 515 1338 581 1373 603 C1396 617 1410 610 1426 605 C1405 632 1382 647 1393 671 C1359 662 1329 647 1316 616 C1301 583 1310 551 1281 509Z" />
+      <path d="M1547 441 C1573 422 1584 423 1616 406 C1599 448 1572 484 1566 514 C1563 552 1540 594 1511 621 C1495 653 1497 709 1530 750 C1457 718 1469 642 1494 592 C1526 553 1526 498 1547 441Z" />
+    </g>
+    <g fill="url(#snowline-trench)">
+      <path d="M234 529 C270 564 310 589 351 624 C407 652 455 647 510 598 C475 658 419 694 356 675 C308 657 283 595 234 529Z" />
+      <path d="M684 547 C718 589 746 623 789 639 C828 654 843 647 877 652 C842 681 805 689 768 673 C729 657 700 602 684 547Z" />
+      <path d="M816 673 C874 704 892 757 968 745 C1020 737 1068 699 1108 658 C1085 729 1016 788 953 788 C892 784 859 727 816 673Z" />
+      <path d="M1230 586 C1282 620 1313 674 1373 681 C1425 685 1457 663 1493 621 C1466 680 1430 718 1373 720 C1319 720 1271 653 1230 586Z" />
+    </g>
+    <g fill="url(#snowline-drift-highlight)">
+      <path d="M160 320 C183 351 198 391 215 408 L222 431 C197 411 180 408 172 389 C176 417 159 445 165 465 C133 480 121 514 101 546 C120 490 118 456 133 424 C151 382 148 351 160 320Z" />
+      <path d="M335 469 C372 532 395 571 440 592 C411 594 394 583 374 576 C353 597 330 609 308 614 C323 585 336 558 329 525 C324 492 324 481 335 469Z" />
+      <path d="M658 315 C671 346 659 378 667 395 C674 425 664 451 648 469 C672 461 694 447 706 450 C725 486 702 502 705 524 C666 517 642 540 606 551 C638 495 655 452 646 410 C639 381 647 340 658 315Z" />
+      <path d="M745 444 C770 468 793 470 831 472 C849 492 852 517 866 557 C844 538 826 526 797 536 C783 514 763 505 738 506 C751 492 768 484 745 444Z" />
+      <path d="M1002 680 C1041 648 1058 606 1075 571 C1065 615 1077 633 1066 660 C1053 682 1034 690 1022 713 C997 724 957 733 923 718 C951 712 979 702 1002 680Z" />
+      <path d="M1149 434 C1167 469 1168 501 1174 525 C1162 554 1145 554 1131 582 C1139 539 1158 513 1146 473Z" />
+      <path d="M1282 514 C1304 544 1294 570 1309 601 C1283 590 1263 593 1242 610 C1220 605 1205 596 1189 577 C1236 580 1271 553 1282 514Z" />
+      <path d="M1583 427 C1536 472 1535 524 1504 563 C1480 593 1456 601 1422 609 C1468 619 1506 598 1523 583 C1514 609 1515 639 1536 659 C1532 607 1569 593 1581 564 C1572 537 1587 481 1614 448Z" />
+    </g>
+    <g fill="url(#snowline-drift-highlight)" opacity=".63">
+      <path d="M397 663 C432 699 473 720 521 701 C562 685 592 630 615 608 C596 653 594 718 558 754 C510 807 447 833 429 845 C443 779 422 722 397 663Z" />
+      <path d="M686 710 C738 733 755 792 797 811 C836 829 865 809 900 810 C863 842 862 865 820 895 C791 886 759 865 750 847 C734 797 708 766 686 710Z" />
+      <path d="M1253 701 C1296 743 1321 778 1378 794 C1418 805 1463 769 1497 764 C1458 815 1426 849 1350 869 C1325 852 1286 783 1253 701Z" />
+    </g>
+    <g class="rock-flecks">
+      <path d="M122 369 137 341 142 334 136 358 130 360 126 374Z M185 365 190 379 203 397 194 396 189 385Z" />
+      <path d="M605 375 625 344 636 336 630 350 622 355 618 366Z M688 342 704 366 724 383 716 384 704 373 700 380Z M711 394 727 408 735 429 727 428 724 416 716 414Z" />
+      <path d="M1115 473 1129 446 1140 435 1133 457 1127 459 1124 474Z M1167 456 1177 470 1186 492 1176 484 1176 477Z" />
+      <path d="M1530 477 1543 458 1556 446 1550 461 1544 463 1539 476Z" />
+    </g>
+    <g class="windlines">
+      <path d="M27 583 C65 563 89 533 110 494 M32 595 C54 583 79 559 90 544 M34 611 Q98 569 123 521" />
+      <path d="M180 431 C181 473 199 530 219 556 M174 455 C179 492 189 522 197 537 M225 558 C240 576 252 581 275 597" />
+      <path d="M284 555 C300 590 326 619 362 632 M306 594 Q331 630 363 640 M346 661 C383 674 409 665 434 650" />
+      <path d="M558 468 C552 505 523 565 500 585 M551 475 C545 507 519 551 511 559 M540 540 Q563 510 574 477" />
+      <path d="M633 477 C616 517 600 536 577 547 M644 487 C623 531 608 542 593 552 M618 567 Q659 538 668 516" />
+      <path d="M764 482 C788 478 801 486 821 480 M755 494 Q781 485 811 492 M843 506 Q858 530 862 541" />
+      <path d="M851 635 C866 653 890 672 923 683 M837 643 C852 662 880 687 907 697 M894 709 Q927 724 944 718 M917 737 Q946 749 971 743" />
+      <path d="M1035 695 C1056 675 1067 656 1080 624 M1047 704 C1058 694 1070 672 1075 658 M1023 739 Q1062 720 1078 704" />
+      <path d="M1183 492 C1194 529 1207 546 1235 553 M1177 509 Q1194 550 1218 555 M1200 590 C1222 609 1241 616 1260 613" />
+      <path d="M1312 610 C1331 636 1352 646 1373 648 M1313 624 Q1335 656 1368 661 M1369 693 Q1399 700 1436 682" />
+      <path d="M1477 625 C1497 597 1512 570 1523 542 M1485 631 Q1504 606 1515 580 M1514 674 Q1510 651 1513 633" />
+      <path d="M61 782 C180 739 263 756 351 797 M98 784 Q210 752 307 787 M143 820 Q249 795 362 833" />
+      <path d="M465 809 C535 763 557 729 573 709 M487 808 C537 782 568 753 584 725 M500 831 Q570 791 595 753" />
+      <path d="M755 844 C766 866 793 879 809 884 M771 843 Q789 867 821 872 M828 857 Q858 841 870 832" />
+      <path d="M1034 844 C1107 831 1155 793 1201 804 M1057 855 Q1134 832 1183 817 M1108 851 Q1173 827 1213 835" />
+      <path d="M1357 837 C1385 840 1428 819 1461 799 M1371 846 Q1418 842 1445 819 M1496 783 Q1549 761 1592 769" />
+    </g>
+  </g>
+  <path d={rideLine} class="snow-rim" pointer-events="none" />
+  <g class="spindrift" aria-hidden="true" pointer-events="none">
+    <g transform="translate(137 302)">
+      <g class="spindrift__gust">
+        <path d="M0 7C25 4 46 -6 68 -5C83 -4 100 0 111 -6C123 -12 117 -23 107 -20C100 -18 101 -12 106 -12" />
+        <path d="M17 15C41 11 50 4 71 6C87 7 101 9 112 4" />
+        <path d="M47 18Q73 11 91 15" />
+      </g>
+    </g>
+    <g transform="translate(604 278)">
+      <g class="spindrift__gust">
+        <path d="M0 8C24 5 50 -2 71 0C88 2 106 1 118 -8C129 -17 120 -25 112 -20C107 -17 109 -12 113 -13" />
+        <path d="M16 17C46 13 53 7 74 8C90 9 104 10 115 5" />
+      </g>
+    </g>
+    <g transform="translate(1119 404)">
+      <g class="spindrift__gust">
+        <path d="M0 10C20 8 40 -4 65 -3C83 -2 97 4 109 -2C121 -8 117 -20 107 -17C101 -14 103 -9 107 -9" />
+        <path d="M22 16C44 13 51 5 72 7C86 8 98 10 110 6" />
+        <path d="M50 18Q69 13 87 16" />
+      </g>
+    </g>
+    <g transform="translate(1323 479)">
+      <g class="spindrift__gust">
+        <path d="M0 5C18 0 43 -4 63 -3C77 -3 91 1 100 -4C109 -10 107 -19 99 -19C91 -19 92 -11 96 -12" />
+        <path d="M20 12C37 8 54 4 70 5C83 6 93 8 103 4" />
+      </g>
+    </g>
+  </g>
+</g>
+
+<style>
+  .snowfield-art {
+    --snow-cloud: #f1f5f1;
+    --snow-field: #e3edef;
+    --snow-mid: #c4d5df;
+    --snow-foot: var(--snowline-foot, #a3bacb);
+    --snow-shadow: #7d9aaf;
+    --snow-light: #fcf8ec;
+    --snow-deep: #7796ae;
+    --snow-rock: #59758a;
+    --snow-line: #536f86;
+    --spindrift-ink: #fbfdfa;
+    --spindrift-opacity: .57;
+  }
+  :global(html[data-theme="night"]) .snowfield-art {
+    --snow-cloud: #acc2d5;
+    --snow-field: #95aec6;
+    --snow-mid: #6a89a7;
+    --snow-foot: var(--snowline-foot, #435e7f);
+    --snow-shadow: #3d5a73;
+    --snow-light: #d4e4f0;
+    --snow-deep: #334867;
+    --snow-rock: #304664;
+    --snow-line: #d8e8f7;
+    --spindrift-ink: #d6e7f9;
+    --spindrift-opacity: .52;
+  }
+  [data-snowline-terrain] { pointer-events: fill; }
+  .snowfield-art stop { transition: stop-color var(--snowline-fade, .7s ease); }
+  .frost-cloud { stop-color: var(--snow-cloud); }
+  .frost-field { stop-color: var(--snow-field); }
+  .frost-mid { stop-color: var(--snow-mid); }
+  .frost-foot { stop-color: var(--snow-foot); }
+  .frost-shadow { stop-color: var(--snow-shadow); }
+  .frost-highlight { stop-color: var(--snow-light); }
+  .frost-deep { stop-color: var(--snow-deep); }
+  .snow-rim {
+    fill: none;
+    stroke: url(#snowline-rim-tint);
+    stroke-width: 1.05;
+    stroke-linecap: round;
+  }
+  .rock-flecks { fill: var(--snow-rock); opacity: .47; }
+  .windlines {
+    fill: none;
+    stroke: var(--snow-line);
+    stroke-width: .9;
+    opacity: .22;
+    stroke-linecap: round;
+  }
+  :global(html[data-theme="night"]) .windlines { opacity: .17; }
+
+  #snowline-breeze stop { stop-color: var(--spindrift-ink); }
+
+  .spindrift__gust { opacity: 0; }
+
+  .spindrift__gust path {
+    fill: none;
+    stroke: url(#snowline-breeze);
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .spindrift__gust path:nth-child(2) { stroke-width: 1.1; opacity: .76; }
+  .spindrift__gust path:nth-child(3) { stroke-width: .8; opacity: .58; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .spindrift__gust { animation: ridge-drift 10.2s -2s linear infinite; }
+    .spindrift > g:nth-child(2) .spindrift__gust { animation-duration: 9.3s; animation-delay: -6s; }
+    .spindrift > g:nth-child(3) .spindrift__gust { animation-duration: 11.2s; animation-delay: -3.5s; }
+    .spindrift > g:nth-child(4) .spindrift__gust { animation-duration: 8.7s; animation-delay: -7s; }
+    :global([data-page-hidden="true"]) .spindrift__gust,
+    :global([data-wind-offscreen]) .spindrift__gust,
+    :global(html[data-ambient="paused"]) .spindrift__gust { animation-play-state: paused; }
+  }
+
+  @keyframes ridge-drift {
+    0% { opacity: 0; transform: translate(-19px, 5px); }
+    23%, 57% { opacity: var(--spindrift-opacity); }
+    85%, 100% { opacity: 0; }
+    100% { transform: translate(77px, -11px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snowfield-art stop { transition: none; }
+  }
+</style>

@@ -1,0 +1,28 @@
+{
+  "title": "Ephesus, Türkiye",
+  "cover": "ephesus-02.jpg",
+  "photos": {
+    "ephesus-02.jpg": {
+      "alt": "The surviving two-storey classical facade of the Library of Celsus.",
+      "caption": "Library of Celsus, Ephesus",
+      "order": 0,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "ephesus-01.jpg": {
+      "alt": "A stone sculpture on a terrace overlooking mountains at sunset.",
+      "caption": "Sunset near Ephesus",
+      "order": 1,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    }
+  }
+}

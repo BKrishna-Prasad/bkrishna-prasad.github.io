@@ -1,0 +1,89 @@
+---
+import { site } from '../config/site';
+import MemoryDrawer from './MemoryDrawer.astro';
+import Skier from './Skier.astro';
+import Skyline from './Skyline.astro';
+import SnowlineCheckpoints from './SnowlineCheckpoints.astro';
+import Snowfield from './Snowfield.astro';
+import { snowlineViewBox } from './profile.mjs';
+import './snowline.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const viewBox = `0 0 ${snowlineViewBox.width} ${snowlineViewBox.height}`;
+const surnameStart = site.name.lastIndexOf(' ') + 1;
+---
+
+<main id="main-content" class="snowline" data-snowline data-light="day" data-drawer="closed" tabindex="-1">
+    <header class="snowline__header">
+      <div class="snowline__identity">
+        <h1>{site.name.slice(0, surnameStart)}<span>{site.name.slice(surnameStart)}</span></h1>
+        <p>{site.snowlineTagline}</p>
+      </div>
+      <nav class="snowline__nav" aria-label="Portfolio">
+        <ul class="nav-pill" role="list">
+          {site.navigation.map(({ href, label }) => <li><a href={base + href}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+
+    <div class="snowline__art">
+      <div class="snowline__frame snowline__background-frame" aria-hidden="true">
+        <svg class="snowline__landscape" viewBox={viewBox} focusable="false">
+          <Skyline />
+        </svg>
+      </div>
+
+      <div class="snowline__frame snowline__terrain-frame">
+        <svg class="snowline__landscape" viewBox={viewBox} preserveAspectRatio="none" role="img" aria-label="A continuous snow-covered ridge with valleys at different elevations" focusable="false">
+          <Snowfield />
+          <slot name="inspection" />
+        </svg>
+        <Skier />
+        <SnowlineCheckpoints />
+      </div>
+
+      <div class="snowline__frame snowline__celestial-frame">
+        <button
+          type="button"
+          class="snowline__light"
+          aria-label="Switch to moonlight"
+          aria-describedby="snowline-light-hint"
+          data-snowline-light
+          disabled
+        >
+          <svg class="snowline__disc" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+            <circle class="snowline__sun" cx="28" cy="28" r="12.5" />
+            <path class="snowline__moon" d="M24 15.6a13.2 13.2 0 1 1-4.4 22.6A12.2 12.2 0 0 0 24 15.6Z" />
+          </svg>
+        </button>
+        <p id="snowline-light-hint" class="snowline__celestial-hint">
+          <span class="snowline__day-hint">Click the sun to see the night.</span>
+          <span class="snowline__night-hint">Click the moon to return to daylight.</span>
+        </p>
+      </div>
+    </div>
+
+    <p class="snowline__hint" data-snowline-hint hidden>
+      Click a snowy slope to ski down and see which memory you recall.
+    </p>
+    <div class="snowline__settlement">
+      <p class="snowline__notice" data-snowline-notice role="status"></p>
+      <button type="button" data-snowline-stay data-snowline-action="stay" hidden>Stay here</button>
+    </div>
+    <MemoryDrawer />
+</main>
+
+<script>
+  import { mountSnowline } from './home-controller';
+
+  const scene = document.querySelector<HTMLElement>('[data-snowline]');
+  if (scene) {
+    mountSnowline(scene);
+    if ('IntersectionObserver' in window) {
+      const visibility = new IntersectionObserver(([entry]) => {
+        scene.toggleAttribute('data-wind-offscreen', !entry.isIntersecting);
+      });
+      visibility.observe(scene);
+    }
+  }
+</script>

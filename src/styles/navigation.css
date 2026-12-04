@@ -1,0 +1,47 @@
+.nav-pill {
+  --nav-ink: #253e4c;
+  --nav-hover: #dce7e9;
+  --nav-current: #d1e1e6;
+  --nav-divider: #526e805e;
+  --nav-focus: #325e73;
+  display: flex;
+  gap: .25rem;
+  margin: 0;
+  padding: .2rem;
+  border-radius: 999px;
+  list-style: none;
+}
+
+html[data-theme='night'] .nav-pill {
+  --nav-ink: #e9f0f5;
+  --nav-hover: #304b61;
+  --nav-current: #39566e;
+  --nav-divider: #c1d4e16b;
+  --nav-focus: #eac18e;
+}
+
+.nav-pill > li { position: relative; display: flex; }
+
+.nav-pill > li + li::before {
+  position: absolute;
+  inset: 34% auto 34% -.125rem;
+  border-inline-start: 1px solid var(--nav-divider);
+  content: '';
+  pointer-events: none;
+}
+
+.nav-pill > li > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  border-radius: 999px;
+  color: var(--nav-ink);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-pill > li > a:is(:hover, :active) { background: var(--nav-hover); }
+.nav-pill > li > a[aria-current='page'] { background: var(--nav-current); }
+.nav-pill > li > a:focus-visible { outline: 2px solid var(--nav-focus); outline-offset: -3px; }

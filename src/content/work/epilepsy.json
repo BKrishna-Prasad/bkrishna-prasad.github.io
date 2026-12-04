@@ -1,0 +1,59 @@
+{
+  "title": "Modelling the Emergence and Spread of Seizures",
+  "context": "Computational neuroscience · 2026",
+  "summary": "What causes abnormal neural activity to emerge in one brain region and spread to others? Using computational models of interconnected brain regions, I explored how changes in neural excitability and connectivity influence seizure onset and propagation. I also investigated whether machine learning models could use simulated brain activity and electrode recordings to identify the regions responsible for seizure onset.",
+  "order": 3,
+  "keywords": [
+    "Neural Dynamics",
+    "Brain Simulation",
+    "Epilepsy"
+  ],
+  "links": [
+    {
+      "label": "View repository",
+      "icon": "github",
+      "url": "https://github.com/BKrishna-Prasad/projectEpilepsy"
+    },
+    {
+      "label": "View presentation",
+      "icon": "file-pdf",
+      "url": "/documents/seizure-dynamics-presentation.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "label": "Regional seizure dynamics",
+      "display": [
+        {
+          "src": "/images/epilepsy/01-epileptor-regional-dynamics.png",
+          "width": 2048,
+          "height": 1612
+        }
+      ],
+      "detail": {
+        "src": "/images/epilepsy/01-epileptor-regional-dynamics.png",
+        "width": 2048,
+        "height": 1612
+      },
+      "alt": "Five brain regions with time series of source activity, x1 and z; shaded intervals mark candidate events.",
+      "caption": "Simulated regional activity and internal state variables of the Epileptor model during seizure-like events."
+    },
+    {
+      "label": "Simulated seizure recordings",
+      "display": [
+        {
+          "src": "/images/epilepsy/02-simulated-seizure-recordings.png",
+          "width": 1618,
+          "height": 1298
+        }
+      ],
+      "detail": {
+        "src": "/images/epilepsy/02-simulated-seizure-recordings.png",
+        "width": 1618,
+        "height": 1298
+      },
+      "alt": "Three panels of synthetic VEP electrode traces showing spontaneous seizure, stimulation-induced seizure and interictal spikes.",
+      "caption": "Simulated electrode recordings of spontaneous seizures, stimulation-induced seizures and interictal activity."
+    }
+  ]
+}

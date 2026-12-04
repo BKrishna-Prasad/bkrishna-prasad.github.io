@@ -1,0 +1,157 @@
+[
+  {
+    "id": "ece",
+    "org": "SRKR Engineering College",
+    "role": "BTech in Electronics and Communication Engineering",
+    "start": "2018-08",
+    "end": "2022-05",
+    "type": "Education",
+    "url": "https://www.srkrec.ac.in/departments/ece/academic-programs/",
+    "description": "Implemented convolutional neural network layers in Verilog and examined their hardware implementation in VLSI.",
+    "institutionNote": "Sagi Rama Krishnam Raju Engineering College, Bhimavaram; JNTUK-affiliated programme.",
+    "label": "Bachelor’s",
+    "shortOrg": "SRKR",
+    "position": {
+      "x": 125,
+      "y": 224,
+      "side": "above",
+      "reach": 30,
+      "shift": -7
+    }
+  },
+  {
+    "id": "wipro",
+    "org": "Wipro",
+    "role": "Quality Assurance Engineer",
+    "start": "2022-06",
+    "end": "2024-07",
+    "type": "Industry",
+    "url": "https://www.wipro.com/cloud/quality-engineering-and-testing/",
+    "description": "Tested enterprise software, automated checks using Java and Selenium, and investigated software defects with development teams.",
+    "label": "Quality Assurance",
+    "shortOrg": "Wipro",
+    "position": {
+      "x": 280,
+      "y": 320,
+      "side": "below",
+      "reach": 25,
+      "shift": -30
+    }
+  },
+  {
+    "id": "msc",
+    "org": "University of Birmingham",
+    "role": "MSc in Cognitive Neuroimaging and Data Science",
+    "start": "2024-09",
+    "end": "2025-10",
+    "type": "Education",
+    "url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/psychology-courses/cognitive-neuroimaging-and-data-science-msc",
+    "description": "Studied computational neuroscience, neuroimaging and data analysis. MSc thesis: Unmixing the Psychedelic Connectome: Brain Network Traits of Psilocybin.",
+    "label": "Master’s",
+    "shortOrg": "Birmingham",
+    "position": {
+      "x": 427,
+      "y": 301,
+      "side": "above",
+      "reach": 34,
+      "shift": -9
+    }
+  },
+  {
+    "id": "amico",
+    "org": "AMICO Lab · University of Birmingham",
+    "role": "Researcher",
+    "start": "2025-02",
+    "end": "2026-04",
+    "type": "Research",
+    "url": "https://amicolab.org/",
+    "description": "Studied brain connectivity under psilocybin using 7T resting-state fMRI and connICA, beginning with my MSc thesis and continuing through manuscript preparation.",
+    "label": "Researcher",
+    "shortOrg": "AMICO Lab",
+    "position": {
+      "x": 539,
+      "y": 303,
+      "side": "below",
+      "reach": 44,
+      "shift": -8
+    }
+  },
+  {
+    "id": "vr",
+    "org": "Virtual Reality Lab · University of Birmingham",
+    "role": "Research Assistant",
+    "start": "2025-07",
+    "end": "2026-01",
+    "type": "Research",
+    "url": "https://virtualrealitylab.netlify.app/",
+    "description": "Developed a temporal convolutional model to identify finger taps from motion trajectories for keyboard-free typing in virtual reality.",
+    "label": "Research Assistant",
+    "shortOrg": "VR Lab",
+    "position": {
+      "x": 601,
+      "y": 311,
+      "side": "above",
+      "reach": 45,
+      "shift": 10
+    }
+  },
+  {
+    "id": "mind",
+    "org": "MiND Lab · IIT Delhi",
+    "role": "Research Assistant",
+    "start": "2026-02",
+    "end": "2026-06",
+    "type": "Research",
+    "url": "https://www.mindlabiitd.in/",
+    "description": "Synchronised EEG, fNIRS and story events, and analysed EEG responses to personalised self-compassion narratives.",
+    "label": "Research Assistant",
+    "shortOrg": "MiND Lab · IITD",
+    "position": {
+      "x": 725,
+      "y": 392,
+      "side": "below",
+      "reach": 52,
+      "shift": -13
+    }
+  },
+  {
+    "id": "nma",
+    "org": "Neuromatch Academy",
+    "role": "Teaching Assistant · Computational Neuroscience",
+    "start": "2026-07",
+    "end": "2026-07",
+    "type": "Teaching",
+    "url": "https://neuromatch.io/computational-neuroscience/",
+    "description": "Taught computational neuroscience to a cohort of 17 students and guided team projects using neural datasets.",
+    "label": "Teaching Assistant",
+    "shortOrg": "Neuromatch",
+    "position": {
+      "x": 848,
+      "y": 387,
+      "side": "above",
+      "reach": 46,
+      "shift": 10
+    }
+  },
+  {
+    "id": "epilepsy",
+    "org": "IIIT Delhi · project context and independent continuation",
+    "role": "Researcher",
+    "start": "2026-10",
+    "end": null,
+    "type": "Research",
+    "url": "https://iiitd.ac.in/jainendra",
+    "description": "Began simulation-informed epilepsy localisation work in an IIIT Delhi project context and continued independently, exploring seizure dynamics and graph-based localisation.",
+    "dateLabel": "Oct 2026 – Present (project)",
+    "projectUrl": "https://github.com/BKrishna-Prasad/projectEpilepsy",
+    "label": "Researcher",
+    "shortOrg": "IIIT Delhi",
+    "position": {
+      "x": 949,
+      "y": 451,
+      "side": "below",
+      "reach": 53,
+      "shift": -19
+    }
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "title": "Delhi, India",
+  "cover": "delhi-01.jpg",
+  "photos": {
+    "delhi-01.jpg": {
+      "alt": "The circular convention centre illuminated in red at night.",
+      "caption": "Bharat Mandapam",
+      "order": 0,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "delhi-03.jpg": {
+      "alt": "A formal water channel leading towards a domed garden monument.",
+      "caption": "Sunder Nursery",
+      "order": 1,
+      "width": 1800,
+      "height": 2400,
+      "preview": {
+        "width": 600,
+        "height": 800
+      }
+    },
+    "delhi-02.jpg": {
+      "alt": "The mosque’s illuminated domes and minarets at night.",
+      "caption": "Jama Masjid at night",
+      "order": 2,
+      "width": 2400,
+      "height": 1347,
+      "preview": {
+        "width": 800,
+        "height": 449
+      }
+    }
+  }
+}

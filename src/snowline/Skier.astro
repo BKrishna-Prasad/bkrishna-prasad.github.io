@@ -1,0 +1,141 @@
+---
+import { scarfMotion, scarfTailPath } from './skier-rig.mjs';
+
+const scarfFolds = Object.fromEntries([0, 1, 2, 3].map(quarter => [
+  `--skier-scarf-${quarter}`, `path('${scarfTailPath(quarter * Math.PI / 2, scarfMotion.idleAmplitude)}')`,
+]));
+---
+
+<button type="button" class="snowline-skier" data-snowline-skier data-pose="idle" aria-label="Ski from here" hidden>
+  <svg class="snowline-skier__pose" data-skier-pose viewBox="-28 -52 56 58" aria-hidden="true" focusable="false">
+    <!-- (0, 0) is the ski contact point. The hips, neck and shoulder use local joints. -->
+    <ellipse class="snowline-skier__shadow" cy="1.45" rx="15" ry="2.3" />
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g fill="none" data-skier-skis>
+        <path d="M-22 -2H16Q23 -2 26 -6" stroke="#6e8d98" stroke-width="2.7" />
+        <path d="M-25 1H17Q24 1 27 -3" stroke="#344e63" stroke-width="2.8" />
+        <path d="M-12 1H4" stroke="#d6aa62" stroke-width="1.35" />
+      </g>
+      <path d="M4 -20 14 -11 9 -3H2l4 -8 -9 -6Z" fill="var(--skier-trousers-back)" />
+      <path d="M-6 -21 5 -12 -4 -3h-8l7 -9 -8 -6Z" fill="var(--skier-trousers)" />
+      <path d="M-12 -5h7l4 4h-12ZM2 -5h7l4 3H1Z" fill="#283b4e" />
+      <g transform="translate(0 -19)">
+        <g data-skier-body>
+          <g transform="translate(0 19)">
+            <g transform="translate(-6 -31)">
+              <path d="M0 0 -9 9 -14 7" fill="none" stroke="var(--skier-jacket-shade)" stroke-width="5.8" />
+              <circle cx="-14" cy="7" r="2.7" fill="#34495d" />
+              <path d="m-14 7 -7 23m-2 -2 4 1" fill="none" stroke="#516778" stroke-width="1.45" />
+            </g>
+            <g transform="translate(-2 -35)" data-skier-scarf-anchor>
+              <path d={scarfTailPath(0, 0)} data-skier-scarf-tail style={scarfFolds} fill="var(--skier-scarf)" stroke="var(--skier-scarf-edge)" stroke-width=".45" />
+            </g>
+            <path d="M-9 -34Q-3 -38 5 -34l7 10 -7 7 -13 -2 -5 -7Z" fill="var(--skier-jacket)" stroke="var(--skier-jacket-shade)" stroke-width=".8" />
+            <path d="M-8 -33 -11 -26 -7 -21 -3 -23 -4 -34Z" fill="var(--skier-jacket-highlight)" />
+            <path d="m3 -34 4 10 -3 6" fill="none" stroke="var(--skier-jacket-seam)" stroke-width=".8" />
+            <path d="m-8 -20 13 3 2 -3 -15 -3Z" fill="var(--skier-jacket-shade)" />
+            <path d="M1 -38h7l2 4 -7 2Z" fill="#e1bba7" />
+            <path d="M-3 -40Q-5 -49 4 -51 13 -52 17 -44l-2 6H4Z" fill="var(--skier-helmet)" stroke="var(--skier-helmet-edge)" stroke-width=".8" />
+            <path d="M-1 -46Q3 -51 10 -49" fill="none" stroke="var(--skier-helmet-light)" stroke-width="1.15" />
+            <path d="m5 -44 12 1 -1 4 -10 -1Z" fill="#2c465d" stroke="#23384b" stroke-width=".75" />
+            <path d="m8 -43 5 1" fill="none" stroke="#98b7c7" stroke-width="1.05" />
+            <path d="M-3 -36Q3 -34 9 -35v3Q2 -31 -3 -33Z" fill="var(--skier-scarf)" />
+            <g transform="translate(5 -31)" data-skier-shoulder>
+              <g data-skier-wave-arm>
+                <path d="M0 0 7 7 14 4" fill="none" stroke="var(--skier-jacket-sleeve)" stroke-width="5.8" />
+                <circle cx="14" cy="4" r="2.7" fill="#34495d" />
+                <path d="m14 4 -3 28m-2 -2h5" fill="none" stroke="#516778" stroke-width="1.45" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+</button>
+
+<style>
+  .snowline-skier {
+    --skier-height: clamp(2rem, 5vmin, 2.5rem);
+    --skier-hit-base: 5px;
+    --skier-jacket: #934d55;
+    --skier-jacket-sleeve: #a8666e;
+    --skier-jacket-highlight: #b87982;
+    --skier-jacket-shade: #673944;
+    --skier-jacket-seam: #e1adaa;
+    --skier-trousers: #3a5266;
+    --skier-trousers-back: #61768a;
+    --skier-helmet: #34596d;
+    --skier-helmet-edge: #264457;
+    --skier-helmet-light: #8cabb9;
+    --skier-scarf: #ce9d50;
+    --skier-scarf-edge: #86683d;
+    position: absolute;
+    top: var(--skier-y);
+    left: var(--skier-x);
+    inline-size: max(44px, calc(var(--skier-height) * 1.42));
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 40%;
+    background: none;
+    transform: translate(-50%, calc(-100% + var(--skier-hit-base)));
+    pointer-events: auto;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+
+  .snowline-skier[hidden] { display: none; }
+
+  :global(html[data-theme="night"]) .snowline-skier {
+    --skier-jacket: #cbae78;
+    --skier-jacket-sleeve: #dfc18a;
+    --skier-jacket-highlight: #ddc491;
+    --skier-jacket-shade: #7a5e47;
+    --skier-jacket-seam: #f0ddb6;
+    --skier-trousers: #465c76;
+    --skier-trousers-back: #637b95;
+    --skier-helmet: #dde5e4;
+    --skier-helmet-edge: #596c81;
+    --skier-helmet-light: #f0f5f5;
+    --skier-scarf: #b86d59;
+    --skier-scarf-edge: #774e48;
+  }
+
+  .snowline-skier__pose {
+    position: absolute;
+    bottom: calc(var(--skier-hit-base) - var(--skier-height) * 6 / 58);
+    left: 50%;
+    inline-size: calc(var(--skier-height) * 56 / 58);
+    block-size: var(--skier-height);
+    overflow: visible;
+    translate: -50% 0;
+    transform-origin: 50% calc(52 * 100% / 58);
+    transform: rotate(var(--skier-angle, 0deg)) scaleX(var(--skier-direction, 1));
+  }
+
+  .snowline-skier__shadow {
+    fill: #314b61;
+    opacity: .26;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .snowline-skier:not([data-pose="skiing"]) [data-skier-scarf-tail] {
+      animation: idle-scarf 2.2s ease-in-out infinite;
+    }
+
+    :global([data-page-hidden="true"]) .snowline-skier [data-skier-scarf-tail],
+    :global([data-wind-offscreen]) .snowline-skier [data-skier-scarf-tail] {
+      animation-play-state: paused;
+    }
+
+    :global(html[data-ambient="paused"]) .snowline-skier [data-skier-scarf-tail] { animation: none; }
+  }
+
+  @keyframes idle-scarf {
+    0%, 100% { d: var(--skier-scarf-0); }
+    25% { d: var(--skier-scarf-1); }
+    50% { d: var(--skier-scarf-2); }
+    75% { d: var(--skier-scarf-3); }
+  }
+</style>

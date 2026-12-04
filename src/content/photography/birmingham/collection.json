@@ -1,0 +1,50 @@
+{
+  "title": "Birmingham, United Kingdom",
+  "cover": "birmingham-03.jpg",
+  "photos": {
+    "birmingham-03.jpg": {
+      "alt": "Red-brick campus buildings and Old Joe under a blue sky.",
+      "caption": "Chancellor’s Court, University of Birmingham",
+      "order": 0,
+      "width": 2400,
+      "height": 1542,
+      "preview": {
+        "width": 800,
+        "height": 514
+      }
+    },
+    "birmingham-01.jpg": {
+      "alt": "A grey squirrel sitting among fallen autumn leaves.",
+      "caption": "A squirrel in autumn",
+      "order": 1,
+      "width": 1920,
+      "height": 1080,
+      "preview": {
+        "width": 800,
+        "height": 450
+      }
+    },
+    "birmingham-02.jpg": {
+      "alt": "The university clock tower seen through snow-covered trees.",
+      "caption": "Old Joe in winter",
+      "order": 2,
+      "width": 1800,
+      "height": 2400,
+      "preview": {
+        "width": 600,
+        "height": 800
+      }
+    },
+    "birmingham-04.jpg": {
+      "alt": "The university clock tower illuminated in red and blue against the evening sky.",
+      "caption": "Old Joe at dusk",
+      "order": 3,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+---
+import { snowlineDestinations } from './destinations';
+import { energyRange, maxChanges, weights } from './recall-model.mjs';
+import { energyLabel, energyX, energyY } from './memory-view';
+import './memory.css';
+
+const nodes = [[25, 46], [93, 19], [171, 28], [206, 74], [149, 104], [66, 100], [111, 61]];
+
+function edgePath(start: number, end: number) {
+  const [x1, y1] = nodes[start];
+  const [x2, y2] = nodes[end];
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const length = Math.hypot(dx, dy);
+  // Offset the control point perpendicular to the connection and anchor both ends at the nodes.
+  const bend = ((start + end) % 2 ? 1 : -1) * Math.min(15, length * .14);
+  const cx = (x1 + x2) / 2 - dy / length * bend;
+  const cy = (y1 + y2) / 2 + dx / length * bend;
+  return `M${x1} ${y1} Q${cx.toFixed(2)} ${cy.toFixed(2)} ${x2} ${y2}`;
+}
+
+const edges = weights.flatMap((row, start) =>
+  row.flatMap((weight, end) => start < end && weight !== 0 ? [{ start, end, weight }] : []),
+);
+const [minimumEnergy, maximumEnergy] = energyRange;
+const ticks = minimumEnergy < 0 && maximumEnergy > 0
+  ? [minimumEnergy, 0, maximumEnergy]
+  : [minimumEnergy, maximumEnergy];
+const steps = Array.from({ length: maxChanges + 1 }, (_, step) => step);
+---
+
+<div class="snowline__memory">
+  <button
+    class="snowline__memory-tab"
+    type="button"
+    data-snowline-action="drawer-toggle"
+    aria-expanded="false"
+    aria-controls="snowline-memory"
+    hidden
+  >
+    Recall a memory
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+      <path d="M4 10l4-4 4 4" />
+    </svg>
+  </button>
+
+  <section class="memory-drawer" id="snowline-memory" data-memory-drawer aria-labelledby="snowline-memory-title" hidden>
+    <header class="memory-drawer__header">
+      <div>
+        <h2 id="snowline-memory-title" tabindex="-1">Recall a memory</h2>
+        <p>Choose a pattern or change its bits.</p>
+      </div>
+      <button class="memory-drawer__icon" type="button" data-snowline-action="drawer-close" aria-label="Close memory drawer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="m7 7 10 10M17 7 7 17" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="memory-drawer__grid">
+      <div class="memory-drawer__editor">
+        <div class="memory-drawer__presets" role="group" aria-label="Stored patterns">
+          {snowlineDestinations.map(({ label, bits }) => (
+            <button class="memory-drawer__preset" type="button" data-snowline-action="preset" data-bits={bits}>
+              {label}<code>{bits}</code>
+            </button>
+          ))}
+        </div>
+
+        <div class="memory-drawer__bits" role="group" aria-label="Editable memory bits">
+          {nodes.map((_, index) => (
+            <button
+              class="memory-drawer__bit"
+              type="button"
+              data-snowline-action="bit"
+              data-bit={index}
+              aria-label={`Bit ${index + 1}`}
+              aria-pressed="false"
+            >0</button>
+          ))}
+        </div>
+
+        <div class="memory-drawer__actions" role="group" aria-label="Memory actions">
+          <button type="button" data-snowline-action="random">Random</button>
+          <button class="memory-drawer__recall" type="button" data-snowline-action="recall">Recall</button>
+          <button class="memory-drawer__icon" type="button" data-snowline-action="reset" aria-label="Reset memory" title="Reset memory">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M5 7v5h5M5.7 11a7 7 0 1 1 2 6" />
+            </svg>
+          </button>
+          <button type="button" data-snowline-action="stay" hidden>Stay here</button>
+        </div>
+        <p class="memory-drawer__status" data-memory-status role="status"></p>
+      </div>
+
+      <figure class="memory-drawer__network">
+        <figcaption>Network</figcaption>
+        <svg viewBox="0 0 231 123" role="img" aria-labelledby="memory-network-title memory-network-description">
+          <title id="memory-network-title">Seven interconnected neurons</title>
+          <desc id="memory-network-description" data-memory-network-description>
+            Solid links are positive weights and dashed links are negative weights.
+          </desc>
+          {edges.map(({ start, end, weight }) => (
+            <path
+              class:list={['memory-network__edge', { 'memory-network__edge--negative': weight < 0 }]}
+              d={edgePath(start, end)}
+              fill="none"
+              stroke-width={0.55 + Math.abs(weight) * 0.34}
+            >
+              <title>{`Neurons ${start + 1} and ${end + 1}: weight ${weight}`}</title>
+            </path>
+          ))}
+          {nodes.map(([x, y], index) => (
+            <g class="memory-network__node" data-memory-node={index} data-value="0">
+              <circle class="memory-network__focus" cx={x} cy={y} r="13" />
+              <circle class="memory-network__cell" cx={x} cy={y} r="10" />
+              <text x={x} y={y} dominant-baseline="central" text-anchor="middle">0</text>
+            </g>
+          ))}
+        </svg>
+      </figure>
+
+      <figure class="memory-drawer__energy">
+        <figcaption>Energy <span data-memory-energy></span></figcaption>
+        <svg viewBox="0 0 246 123" role="img" aria-labelledby="memory-energy-title memory-energy-description">
+          <title id="memory-energy-title">Computed energy at each state change</title>
+          <desc id="memory-energy-description" data-memory-energy-description></desc>
+          <g class="memory-energy__grid">
+            {ticks.map(value => (
+              <g>
+                <line x1={energyX(0)} x2={energyX(maxChanges)} y1={energyY(value)} y2={energyY(value)} />
+                <text x={energyX(0) - 6} y={energyY(value)} dominant-baseline="central" text-anchor="end">{energyLabel(value)}</text>
+              </g>
+            ))}
+            <path d={`M${energyX(0)} ${energyY(maximumEnergy)}V${energyY(minimumEnergy)}`} />
+            {steps.map(step => <text x={energyX(step)} y="101" text-anchor="middle">{step}</text>)}
+            <text x={(energyX(0) + energyX(maxChanges)) / 2} y="118" text-anchor="middle">State changes</text>
+          </g>
+          <path class="memory-energy__trace" data-memory-energy-trace />
+          {steps.map(step => (
+            <circle class="memory-energy__point" data-memory-energy-point={step} r="2.8" visibility="hidden" />
+          ))}
+        </svg>
+      </figure>
+    </div>
+    <p class="memory-drawer__note">The landscape represents recall; the graph shows the network's actual energy.</p>
+  </section>
+</div>

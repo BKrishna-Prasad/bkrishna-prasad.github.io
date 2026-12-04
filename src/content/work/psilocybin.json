@@ -1,31 +1,28 @@
 {
   "title": "Unmixing the Psychedelic Connectome: Brain Network Traits of Psilocybin",
-  "context": "Network Neuroscience · 2026 · First author",
-  "summary": "Can changes in brain connectivity under psilocybin be described through distinct patterns? Using connectome independent component analysis on resting-state fMRI, we identified connectivity patterns associated with plasma psilocin concentration and performance on a visual divergent thinking task.",
+  "context": "Network Neuroscience · 2026 · First-author publication",
+  "summary": "How does psilocybin alter the way different regions of the brain communicate, and how do these changes relate to cognition? Using brain imaging data, we decomposed complex patterns of brain connectivity into distinct network patterns. We identified two patterns associated with different aspects of the psychedelic state: the concentration of psilocin in the blood and performance on a creative thinking task.",
   "order": 0,
-  "featured": true,
+  "keywords": [
+    "Network Neuroscience",
+    "Psychedelics",
+    "fMRI"
+  ],
   "links": [
     {
-      "label": "Read the publication",
-      "url": "https://doi.org/10.1162/NETN.a.594",
-      "icon": "book-open"
+      "label": "Read publication",
+      "icon": "book-open",
+      "url": "https://doi.org/10.1162/netn.a.594"
     },
     {
-      "label": "View the code",
+      "label": "View code",
       "url": "https://github.com/eamico/Psilocybin_connICA",
       "icon": "github"
     }
   ],
-  "credit": "Figure 1 from Bhavaraju et al. (2026), Network Neuroscience 10(4), 1031–1053. The web copy preserves the full figure at a reduced resolution.",
-  "sources": [
-    {
-      "label": "CC BY 4.0",
-      "url": "https://creativecommons.org/licenses/by/4.0/"
-    }
-  ],
   "figures": [
     {
-      "label": "Figure 1",
+      "label": "Project methodology",
       "display": [
         {
           "src": "/images/psilocybin/figure-1-800.webp",
@@ -43,12 +40,19 @@
         "width": 2800,
         "height": 1840
       },
-      "alt": "Three-panel workflow showing functional connectome construction, independent component analysis with resampling, and downstream classification and network analyses.",
-      "caption": "From resting-state functional connectomes to connectivity traits and network analysis.",
+      "alt": "Published Figure 1 showing the construction of functional connectomes, connectome independent component analysis, and network analysis and classification.",
+      "caption": "From resting-state functional connectomes to connectivity traits, classification and network analysis.",
       "source": {
         "label": "Published figure",
         "url": "https://doi.org/10.1162/NETN.a.594"
       }
+    }
+  ],
+  "credit": "Bhavaraju et al. (2026), Network Neuroscience 10(4), 1031–1053. © 2026 Massachusetts Institute of Technology. WebP versions are resized.",
+  "sources": [
+    {
+      "label": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
   ]
 }

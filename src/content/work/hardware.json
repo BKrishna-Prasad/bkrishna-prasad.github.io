@@ -1,0 +1,72 @@
+{
+  "title": "Hardware Acceleration of Convolutional Neural Networks",
+  "context": "Undergraduate engineering project · 2022",
+  "summary": "Running artificial neural networks efficiently is important for applications that require real-time image recognition, such as robotic vision. This project explored how the computational operations of convolutional neural networks could be implemented on specialised, reconfigurable hardware rather than conventional processors. Neural network layers were implemented using Verilog and evaluated through hardware simulation and synthesis.",
+  "order": 4,
+  "keywords": [
+    "Hardware Acceleration",
+    "Deep Learning",
+    "FPGA"
+  ],
+  "links": [
+    {
+      "label": "View thesis excerpt",
+      "icon": "file-pdf",
+      "url": "/documents/cnn-hardware-implementation-thesis-excerpt.pdf",
+      "noreferrer": true
+    }
+  ],
+  "figures": [
+    {
+      "label": "ReLU hardware schematic",
+      "display": [
+        {
+          "src": "/images/hardware/01-relu-rtl-schematic.png",
+          "width": 846,
+          "height": 367
+        }
+      ],
+      "detail": {
+        "src": "/images/hardware/01-relu-rtl-schematic.png",
+        "width": 846,
+        "height": 367
+      },
+      "alt": "Green logic schematic with multiple inputs and outputs for the ReLU layer.",
+      "caption": "ReLU layer register-transfer-level (RTL) circuit schematic."
+    },
+    {
+      "label": "Convolution hardware schematic",
+      "display": [
+        {
+          "src": "/images/hardware/02-convolution-rtl-schematic.png",
+          "width": 813,
+          "height": 431
+        }
+      ],
+      "detail": {
+        "src": "/images/hardware/02-convolution-rtl-schematic.png",
+        "width": 813,
+        "height": 431
+      },
+      "alt": "Wide green logic schematic showing interconnected components of the convolution layer.",
+      "caption": "Convolution layer RTL circuit schematic."
+    },
+    {
+      "label": "Convolution simulation",
+      "display": [
+        {
+          "src": "/images/hardware/03-convolution-simulation.png",
+          "width": 1004,
+          "height": 463
+        }
+      ],
+      "detail": {
+        "src": "/images/hardware/03-convolution-simulation.png",
+        "width": 1004,
+        "height": 463
+      },
+      "alt": "Hardware simulator screenshot with input and output signal values and green digital waveforms.",
+      "caption": "Digital simulation waveforms for the convolution layer."
+    }
+  ]
+}

@@ -6,21 +6,28 @@ const profiles = site.profiles.filter(({ href }) => href);
 ---
 <ul class="profile-links" aria-label="Professional profiles" role="list">
   {profiles.map(({ label, icon, href }) => (
-    <li><a class="profile-link" href={href}><Icon name={icon} /><span>{label}</span></a></li>
+    <li><a class="profile-link" href={href}><Icon class="profile-link__icon" name={icon} size={18} /><span>{label}</span></a></li>
   ))}
 </ul>
 
 <style>
-  ul { display: flex; flex-wrap: wrap; gap: .15rem .95rem; padding: 0; list-style: none; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 clamp(.62rem, 2vw, 1.2rem); padding: 0; list-style: none; }
   .profile-link {
     display: inline-flex;
-    gap: .4rem;
+    gap: .36rem;
     align-items: center;
     min-block-size: 2.75rem;
     color: var(--muted);
     font-size: .875rem;
+    font-weight: 550;
     text-decoration: none;
     white-space: nowrap;
   }
-  .profile-link:hover { color: var(--ink); text-decoration: underline; }
+  .profile-link:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; }
+  .profile-link :global(.profile-link__icon) {
+    flex: none;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    object-fit: contain;
+  }
 </style>

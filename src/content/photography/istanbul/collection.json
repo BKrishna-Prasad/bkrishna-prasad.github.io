@@ -1,22 +1,72 @@
 {
   "title": "Istanbul, Türkiye",
-  "cover": "ferry-and-flag.webp",
+  "cover": "istanbul-03.jpg",
   "photos": {
-    "ferry-and-flag.webp": {
-      "alt": "A red Turkish flag above the water, with ferries and Istanbul’s waterfront beyond.",
-      "caption": "The ferry at dusk"
+    "istanbul-03.jpg": {
+      "alt": "A Turkish flag on a boat with the city waterfront in the background.",
+      "caption": "A ferry ride in Istanbul",
+      "order": 0,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
     },
-    "across-the-bosphorus.webp": {
-      "alt": "Birds over the Bosphorus with a hazy skyline and Çamlıca Tower in the distance.",
-      "caption": "Across the Bosphorus"
+    "istanbul-01.jpg": {
+      "alt": "A view of the mosque courtyard and domes framed by an ornate gateway.",
+      "caption": "Blue Mosque, Istanbul",
+      "order": 1,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
     },
-    "courtyard-arch.webp": {
-      "alt": "An ornate arch framing the courtyard and domes of an Istanbul mosque.",
-      "caption": "Through the courtyard arch"
+    "istanbul-05.jpg": {
+      "alt": "An illuminated twin-minaret mosque by the waterfront.",
+      "caption": "New Mosque (Yeni Cami) at night",
+      "order": 2,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
     },
-    "waterfront-at-night.webp": {
-      "alt": "An illuminated mosque with two minarets reflected in the water at night.",
-      "caption": "Istanbul waterfront at night"
+    "istanbul-04.jpg": {
+      "alt": "Boats and the Istanbul skyline beneath evening clouds.",
+      "caption": "Bosphorus at dusk",
+      "order": 3,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "istanbul-06.jpg": {
+      "alt": "A distant skyline and slender observation tower across the water.",
+      "caption": "Çamlıca Tower across the Bosphorus",
+      "order": 4,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "istanbul-02.jpg": {
+      "alt": "Paintings of Istanbul displayed against a stone wall.",
+      "caption": "Street art in Istanbul",
+      "order": 5,
+      "width": 2400,
+      "height": 1442,
+      "preview": {
+        "width": 800,
+        "height": 481
+      }
     }
   }
 }

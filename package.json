@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.10",
-    "astro": "7.4.13",
-    "three": "0.187.0"
+    "astro": "7.4.13"
   }
 }

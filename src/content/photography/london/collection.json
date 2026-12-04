@@ -1,18 +1,61 @@
 {
   "title": "London, United Kingdom",
-  "cover": "st-pauls-at-night.webp",
+  "cover": "london-04.jpg",
   "photos": {
-    "st-pauls-at-night.webp": {
-      "alt": "A red double-decker bus passing the illuminated dome of St Paul’s Cathedral at night.",
-      "caption": "St Paul’s Cathedral at night"
+    "london-04.jpg": {
+      "alt": "The illuminated cathedral dome and a red London bus.",
+      "caption": "St Paul’s Cathedral at night",
+      "order": 0,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
     },
-    "elizabeth-tower.webp": {
-      "alt": "The lit clock face and stonework of Elizabeth Tower beside the Palace of Westminster at night.",
-      "caption": "Elizabeth Tower, Westminster"
+    "london-03.jpg": {
+      "alt": "The illuminated clock tower and Houses of Parliament at night.",
+      "caption": "Big Ben (Elizabeth Tower)",
+      "order": 1,
+      "width": 2400,
+      "height": 2372,
+      "preview": {
+        "width": 800,
+        "height": 791
+      }
     },
-    "tavistock-square.webp": {
-      "alt": "A seated statue of Mahatma Gandhi among bare trees in Tavistock Square Gardens.",
-      "caption": "Tavistock Square Gardens"
+    "london-06.jpg": {
+      "alt": "A seated bronze memorial on a stepped pedestal in a garden.",
+      "caption": "Gandhi Memorial, Tavistock Square",
+      "order": 2,
+      "width": 2400,
+      "height": 1799,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    "london-01.jpg": {
+      "alt": "The golden winged figure and white marble monument in front of Buckingham Palace.",
+      "caption": "Victoria Memorial, Buckingham Palace",
+      "order": 3,
+      "width": 1800,
+      "height": 2400,
+      "preview": {
+        "width": 600,
+        "height": 800
+      }
+    },
+    "london-05.jpg": {
+      "alt": "The Royal Exchange and equestrian monument at Bank Junction at night.",
+      "caption": "The Royal Exchange, City of London",
+      "order": 4,
+      "width": 2400,
+      "height": 1800,
+      "preview": {
+        "width": 800,
+        "height": 600
+      }
     }
   }
 }

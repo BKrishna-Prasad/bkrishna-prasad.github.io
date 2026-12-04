@@ -1,0 +1,449 @@
+.snowline {
+  --snowline-ink: #1e3440;
+  --snowline-surname: #253b48;
+  --snowline-muted: #3d5562;
+  --snowline-base: #d5e3ea;
+  --snowline-foot: #a3bacb;
+  --snowline-panel: #f7faf9ee;
+  --snowline-edge: #476a813d;
+  --snowline-tooltip-paper: #f6faf9;
+  --snowline-tooltip-ink: #1e3440;
+  --snowline-hover: #fff;
+  --snowline-hint: #f4f9fadd;
+  --snowline-focus: #2d5870;
+  --snowline-type-glow: #edf5f8b0;
+  --snowline-light-tone: #fff6dd;
+  --snowline-light-hot: #fff3cbdd;
+  --snowline-light-wash: #fbc68a62;
+  --snowline-checkpoint: #b87c38;
+  --snowline-checkpoint-size: 8px;
+  --snowline-checkpoint-border: #754b2a;
+  --snowline-checkpoint-surround: #fff5e6ec;
+  --snowline-spacing: clamp(1rem, 3.8vh, 2.85rem);
+  --snowline-fade: 420ms ease;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  overflow: clip;
+  color: var(--snowline-ink);
+  background: var(--snowline-base);
+}
+
+html[data-theme='night'] .snowline {
+  color-scheme: dark;
+  --snowline-ink: #eff4fa;
+  --snowline-surname: #b9cfdf;
+  --snowline-muted: #d2e2ed;
+  --snowline-base: #182940;
+  --snowline-foot: #435e7f;
+  --snowline-panel: #18293bec;
+  --snowline-edge: #b4cee160;
+  --snowline-tooltip-paper: #20384c;
+  --snowline-tooltip-ink: #f5f9ff;
+  --snowline-hover: #2a4260;
+  --snowline-hint: #172b40e6;
+  --snowline-focus: #cbeaff;
+  --snowline-type-glow: #102132b8;
+  --snowline-light-tone: #f0f7ff;
+  --snowline-light-hot: #d8ebffaa;
+  --snowline-light-wash: #88b2ee54;
+  --snowline-checkpoint: #f0c281;
+  --snowline-checkpoint-border: #3d2d2e;
+  --snowline-checkpoint-surround: #fff0cd82;
+}
+
+.snowline__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+  pointer-events: none;
+}
+
+/* The desktop layers share one view box. Portrait screens fit the whole riding profile. */
+.snowline__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: max(100%, calc(100vh * 16 / 9));
+  inline-size: max(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 1600 / 900;
+  transform: translate(-50%, -50%);
+}
+
+.snowline__landscape {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.snowline__terrain-frame {
+  --terrain-height: max(100cqh, calc(100cqw * 9 / 16));
+  --terrain-top: calc((100cqh - var(--terrain-height)) / 2);
+  --terrain-rise: 0px;
+  --terrain-reserve: 0px;
+  top: calc(var(--terrain-top) - var(--terrain-rise));
+  block-size: max(8rem, calc(var(--terrain-height) - var(--terrain-reserve) + var(--terrain-rise)));
+  transform: translateX(-50%);
+  aspect-ratio: auto;
+  transition: top var(--snowline-fade), block-size var(--snowline-fade);
+}
+
+/* Continue the lower snow colour beneath the re-framed drawing. */
+.snowline__terrain-frame::after {
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  block-size: 100cqh;
+  background: var(--snowline-foot);
+  transition: background-color var(--snowline-fade);
+  pointer-events: none;
+  content: '';
+}
+
+.snowline[data-drawer='open'] .snowline__terrain-frame {
+  --terrain-reserve: max(0px, calc((var(--memory-height, 15rem) + 2.5rem - 20cqh) * 1.47));
+}
+
+.snowline[data-ski-ready] [data-snowline-terrain] {
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+}
+
+.snowline :is([hidden], .snowline__notice:empty) { display: none; }
+
+.snowline__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .85rem 1.2rem;
+  padding-block-start: max(var(--snowline-spacing), calc(env(safe-area-inset-top, 0px) + .75rem));
+  padding-inline-start: max(var(--snowline-gutter), calc(env(safe-area-inset-left, 0px) + .75rem));
+  padding-inline-end: max(var(--snowline-gutter), calc(env(safe-area-inset-right, 0px) + .75rem));
+  pointer-events: none;
+}
+
+.snowline__identity h1 {
+  margin: 0;
+  color: var(--snowline-ink);
+  font-size: clamp(1.55rem, 2.55vw, 2.55rem);
+  line-height: 1.09;
+  text-wrap: balance;
+}
+
+.snowline__identity h1 span {
+  color: var(--snowline-surname);
+  font-style: italic;
+}
+
+.snowline__identity p {
+  margin: .4rem 0 0;
+  color: var(--snowline-surname);
+  font-size: clamp(.82rem, 1.05vw, 1rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.snowline__nav {
+  max-inline-size: 100%;
+  pointer-events: auto;
+}
+
+.snowline__nav ul {
+  border: 1px solid var(--snowline-edge);
+  background: var(--snowline-panel);
+  box-shadow: 0 .16rem .65rem #101e3218;
+}
+
+.snowline__nav a {
+  padding-inline: clamp(.58rem, 1.22vw, 1.1rem);
+  font-size: .82rem;
+  font-weight: 570;
+}
+
+.snowline__checkpoint {
+  position: absolute;
+  top: var(--checkpoint-y);
+  left: var(--checkpoint-x);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  color: var(--snowline-ink);
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.snowline__checkpoint::before {
+  inline-size: var(--snowline-checkpoint-size);
+  block-size: var(--snowline-checkpoint-size);
+  border: 1px solid var(--snowline-checkpoint-border);
+  border-radius: 50%;
+  background: var(--snowline-checkpoint);
+  box-shadow: 0 0 0 1.5px var(--snowline-checkpoint-surround);
+  content: '';
+  transition: transform var(--snowline-fade);
+}
+
+.snowline__checkpoint-label {
+  position: absolute;
+  bottom: calc(50% + .85rem);
+  left: 50%;
+  padding: .28rem .58rem;
+  border: 1px solid var(--snowline-edge);
+  border-radius: .4rem;
+  color: var(--snowline-tooltip-ink);
+  background: var(--snowline-tooltip-paper);
+  box-shadow: 0 .2rem .7rem #152d421a;
+  font-size: .75rem;
+  font-weight: 580;
+  line-height: 1.25;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  translate: -50% 0;
+  transform: translateY(.2rem);
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+
+.snowline__checkpoint:focus-visible::before {
+  transform: scale(1.16);
+}
+
+.snowline__checkpoint:focus-visible .snowline__checkpoint-label {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .snowline__checkpoint:hover::before {
+    transform: scale(1.16);
+  }
+
+  .snowline__checkpoint:hover .snowline__checkpoint-label {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.snowline__celestial-frame {
+  --celestial-x: 58%;
+  --celestial-y: 23.7778%;
+  --celestial-size: clamp(2.75rem, 5.6vmin, 4rem);
+  --celestial-clearance: calc(var(--celestial-size) * .96 + .28rem);
+}
+
+.snowline__light {
+  position: absolute;
+  top: var(--celestial-y);
+  left: var(--celestial-x);
+  display: grid;
+  place-items: center;
+  inline-size: var(--celestial-size);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  isolation: isolate;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.snowline__light:disabled { pointer-events: none; }
+
+.snowline__light::before {
+  position: absolute;
+  z-index: -1;
+  inset: -66%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--snowline-light-hot), var(--snowline-light-wash) 35%, transparent 68%);
+  content: '';
+  transition: opacity var(--snowline-fade), scale var(--snowline-fade);
+  pointer-events: none;
+}
+
+.snowline__light:is(:hover, :focus-visible)::before { scale: 1.12; }
+
+.snowline__disc {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: var(--snowline-light-tone);
+  pointer-events: none;
+}
+
+.snowline__sun,
+.snowline__moon { transition: opacity var(--snowline-fade); }
+
+.snowline__moon,
+html[data-theme='night'] .snowline__sun { opacity: 0; }
+html[data-theme='night'] .snowline__moon { opacity: 1; }
+
+.snowline__celestial-hint {
+  position: absolute;
+  top: var(--celestial-y);
+  left: calc(var(--celestial-x) + var(--celestial-clearance));
+  margin: 0;
+  color: var(--snowline-ink);
+  font-size: .7rem;
+  font-weight: 520;
+  line-height: 1.3;
+  text-shadow: 0 1px .35rem var(--snowline-type-glow);
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+
+.snowline__light:disabled + .snowline__celestial-hint,
+.snowline__night-hint,
+html[data-theme='night'] .snowline__day-hint { display: none; }
+html[data-theme='night'] .snowline__night-hint { display: inline; }
+
+.snowline :is(a, button):focus-visible {
+  outline: 2px solid var(--snowline-focus);
+  outline-offset: 3px;
+}
+
+.snowline__hint {
+  position: absolute;
+  inset: auto auto max(1.65rem, calc(env(safe-area-inset-bottom, 0px) + 1.3rem))
+    max(var(--snowline-gutter), calc(env(safe-area-inset-left, 0px) + .75rem));
+  max-inline-size: min(19rem, calc(50% - var(--snowline-gutter) - 5.6rem));
+  margin: 0;
+  color: var(--snowline-ink);
+  font-size: .73rem;
+  line-height: 1.4;
+  text-shadow: 0 1px .45rem var(--snowline-type-glow);
+  pointer-events: none;
+}
+
+.snowline[data-drawer='open'] .snowline__hint,
+.snowline:has(.snowline__notice:not(:empty)) .snowline__hint { visibility: hidden; }
+
+.snowline__settlement {
+  position: absolute;
+  inset: auto auto var(--snowline-spacing) var(--snowline-gutter);
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  pointer-events: none;
+}
+
+.snowline__notice,
+.snowline__settlement button {
+  margin: 0;
+  padding: .32rem .62rem;
+  border: 0;
+  border-radius: .45rem;
+  color: var(--snowline-ink);
+  background: var(--snowline-hint);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+.snowline__settlement button {
+  min-block-size: 2rem;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@media (max-width: 46rem) {
+  .snowline__header { flex-direction: column; }
+  .snowline__identity h1 { font-size: clamp(1.36rem, 5.5vw, 1.72rem); }
+  .snowline__identity p { margin-block-start: .29rem; }
+  .snowline__hint {
+    inset-block-end: max(4.25rem, calc(env(safe-area-inset-bottom, 0px) + 3.75rem));
+    max-inline-size: calc(100% - 2 * var(--snowline-gutter));
+  }
+  .snowline__settlement {
+    inset-block-end: max(7rem, calc(env(safe-area-inset-bottom, 0px) + 6.2rem));
+  }
+}
+
+@media (max-width: 22rem) {
+  .snowline__hint {
+    inset-block-end: max(3.7rem, calc(env(safe-area-inset-bottom, 0px) + 3.4rem));
+    line-height: 1.18;
+  }
+}
+
+@media (max-aspect-ratio: 3/4), (max-height: 32rem) {
+  .snowline__celestial-hint {
+    right: calc(100% - var(--celestial-x) + var(--celestial-clearance));
+    left: auto;
+  }
+}
+
+@media (max-aspect-ratio: 3/4) and (max-height: 37rem) {
+  .snowline__celestial-hint { top: calc(var(--celestial-y) + .95rem); }
+}
+
+@media (orientation: landscape) and (max-height: 28rem) {
+  /* The compressed ridge can cross the cue. Keep the button's description available. */
+  .snowline[data-drawer='open'] .snowline__celestial-hint {
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-aspect-ratio: 2/5) {
+  .snowline__frame:not(.snowline__terrain-frame) { transform: translate(-51%, -50%); }
+}
+
+@media (max-aspect-ratio: 7/5) {
+  .snowline__terrain-frame {
+    --terrain-height: calc(100cqh - var(--terrain-top));
+    --terrain-top: clamp(0px, calc(60.2cqh - 43cqw), 40cqh);
+    left: 0;
+    inline-size: 100%;
+    transform: none;
+  }
+  .snowline[data-drawer='open'] .snowline__terrain-frame {
+    --terrain-rise: min(var(--terrain-top), 11cqh);
+  }
+}
+
+@media (max-aspect-ratio: 8/5) {
+  .snowline__checkpoint[data-label-align='end'] .snowline__checkpoint-label {
+    right: 2px;
+    left: auto;
+    translate: none;
+  }
+}
+
+@media (min-aspect-ratio: 5/2) {
+  .snowline__frame:not(.snowline__terrain-frame) {
+    top: 35%;
+    transform: translate(-50%, -35%);
+  }
+  .snowline__terrain-frame { --terrain-top: calc((100cqh - var(--terrain-height)) * .35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowline,
+  html[data-theme='night'] .snowline { --snowline-fade: 0ms; }
+  .snowline__checkpoint-label { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .snowline__disc { forced-color-adjust: none; }
+  .snowline__checkpoint::before {
+    border-color: Canvas;
+    background: LinkText;
+    forced-color-adjust: none;
+  }
+  .snowline :is(a, button):focus-visible { outline-color: Highlight; }
+}

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import SitePreferences from './SitePreferences.astro';
 import { site } from '../config/site';
 import type { SitePath } from '../config/site';
 
@@ -16,17 +17,23 @@ const { variant = 'header', current } = Astro.props;
   aria-label={variant === 'rail' ? 'Portfolio sections' : 'Main navigation'}
 >
   {variant === 'header' && (
-    <a class="site-nav__home" href="/" aria-current={current === '/' ? 'page' : undefined}><Icon name="house" size={14} />Home</a>
+    <a class="site-nav__home" href="/" aria-current={current === '/' ? 'page' : undefined}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
+        <path d="m3 10 9-7 9 7M5.5 9v11h13V9M10 20v-6h4v6" />
+      </svg>
+      Home
+    </a>
   )}
-  <ul role="list">
+  <ul class:list={{ 'nav-pill': variant === 'header' }} role="list">
     {site.navigation.map(({ href, label }) => (
       <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}{variant === 'rail' && <Icon name="chevron-right" size={11} />}</a></li>
     ))}
   </ul>
+  {variant === 'header' && <SitePreferences placement="header" />}
 </nav>
 
 <style>
-  ul {
+  .site-nav--rail ul {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -37,36 +44,64 @@ const { variant = 'header', current } = Astro.props;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: .15rem 1.25rem;
+    gap: .15rem 1rem;
     min-block-size: 4.25rem;
-    padding-block: .45rem;
+    padding-block: .48rem;
     border-block-end: 1px solid var(--rule);
   }
 
-  .site-nav--header ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 clamp(.56rem, 2.3vw, 1.5rem);
-  }
+  .site-nav--header ul { border: 1px solid var(--rule); }
 
-  .site-nav--header a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 2.75rem;
-    color: var(--muted);
+  .site-nav--header li a {
+    padding-inline: clamp(.62rem, 1.32vw, 1.15rem);
     font-size: .875rem;
-    text-decoration: none;
-  }
-
-  .site-nav--header a:hover,
-  .site-nav--header a[aria-current='page'] {
-    color: var(--accent);
-    text-decoration: underline;
+    font-weight: 550;
   }
 
   .site-nav--header .site-nav__home {
+    display: inline-flex;
+    align-items: center;
     gap: .45rem;
+    min-block-size: 2.75rem;
+    padding-inline: .55rem .75rem;
+    border-radius: 999px;
     color: var(--ink);
+    font-size: .875rem;
     font-weight: 650;
+    text-decoration: none;
+  }
+
+  .site-nav--header .site-nav__home:hover { background: var(--accent-soft); }
+
+  .site-nav__home svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 35rem) {
+    .site-nav--header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 .5rem;
+    }
+
+    .site-nav--header ul {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      margin-block-start: .18rem;
+    }
+
+    .site-nav--header li {
+      flex: 1;
+    }
+
+    .site-nav--header li a {
+      inline-size: 100%;
+      padding-inline: .42rem;
+      font-size: .84rem;
+    }
   }
 </style>

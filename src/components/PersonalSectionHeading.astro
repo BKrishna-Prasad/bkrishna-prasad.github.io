@@ -1,0 +1,30 @@
+---
+interface Props { id: string; label: string; icon: 'microphone' | 'camera' }
+const { id, label, icon } = Astro.props;
+---
+
+<h2 class="section-heading" id={id}>
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width={icon === 'microphone' ? 1.65 : 1.6} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    {icon === 'microphone' ? <>
+      <circle cx="16.6" cy="7.4" r="4.8" />
+      <path d="M13.2 4.1 19.9 10.8M12.3 9.4 3.5 17.4a1.8 1.8 0 0 0-.1 2.6l.6.6a1.8 1.8 0 0 0 2.6-.1l8-8.8" />
+      <path d="m9.4 12.5 2.1 2.1M15.8 3.1l5 5" />
+    </> : <>
+      <path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" />
+      <circle cx="12" cy="13" r="4" />
+    </>}
+  </svg>
+  {label}
+</h2>
+
+<style>
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: .58rem;
+    margin-block-end: clamp(.85rem, 1.55vw, 1.2rem);
+    color: var(--editorial-heading);
+  }
+  .section-heading svg { flex: none; }
+</style>

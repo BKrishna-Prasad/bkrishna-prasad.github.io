@@ -12,6 +12,7 @@ const action = z.object({
   label: z.string().min(1),
   url: z.union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/documents\/[a-z0-9-]+\.pdf$/)]),
   icon: z.enum(['book-open', 'github', 'file-pdf']),
+  noreferrer: z.boolean().optional(),
 });
 
 const work = defineCollection({
@@ -21,18 +22,18 @@ const work = defineCollection({
     summary: z.string().min(1),
     context: z.string().min(1),
     order: z.number().int().nonnegative(),
-    featured: z.boolean().default(false),
-    links: z.array(action).min(1),
+    keywords: z.array(z.string().min(1)).length(3),
+    links: z.array(action),
     figures: z.array(z.object({
       label: z.string().min(1),
       display: z.array(figureImage).min(1),
       detail: figureImage,
       alt: z.string().min(1),
       caption: z.string().min(1),
-      source,
+      source: source.optional(),
     })).min(1),
-    credit: z.string().min(1),
-    sources: z.array(source).min(1),
+    credit: z.string().min(1).optional(),
+    sources: z.array(source).default([]),
   }),
 });
 

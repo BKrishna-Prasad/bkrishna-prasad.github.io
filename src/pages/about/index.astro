@@ -1,6 +1,6 @@
 ---
-import ProfileLinks from '../../components/ProfileLinks.astro';
 import SiteNav from '../../components/SiteNav.astro';
+import Journey from '../../components/journey/Journey.astro';
 import { site } from '../../config/site';
 import { Content } from '../../content/about.md';
 import SiteLayout from '../../layouts/SiteLayout.astro';
@@ -11,23 +11,96 @@ const { illustration } = site.about;
 
 <SiteLayout title={label} canonicalPath={href}>
   <header><SiteNav current={href} /></header>
-  <main class="page-width about" id="main-content" tabindex="-1">
-    <div class="about-layout">
-      <section class="about-introduction" aria-labelledby="about-title">
-        <h1 class="content-heading" id="about-title">{label}</h1>
+  <main class="about editorial-page page-width" id="main-content" tabindex="-1">
+    <Journey />
+    <section class="about-introduction" aria-labelledby="about-title">
+      <h2 class="editorial-section-title" id="about-title">About me</h2>
+      <div class="about-layout">
         <div class="about-prose"><Content /></div>
-        <ProfileLinks />
-      </section>
-      <figure class="about-plate">
-        <div class="plate-frame">
-          <img src={illustration.src} width={illustration.width} height={illustration.height} alt={illustration.alt} decoding="async" />
+        <div class="about-artwork">
+          <figure class="about-plate">
+            <div class="plate-frame">
+              <img src={illustration.src} width={illustration.width} height={illustration.height} alt={illustration.alt} loading="lazy" decoding="async" />
+            </div>
+            <figcaption>
+              <cite>{illustration.title}</cite>
+              <span class="about-plate__artist">{illustration.caption}</span>
+              <span class="about-plate__description">{illustration.description}</span>
+              <a class="credit" href={illustration.source} aria-label="Artwork source and rights">Source</a>
+            </figcaption>
+          </figure>
         </div>
-        <figcaption>
-          <strong>{illustration.title}</strong>
-          <span>{illustration.caption}</span>
-          <span class="credit">{illustration.credit} · <a href={illustration.source}>Wikimedia Commons</a></span>
-        </figcaption>
-      </figure>
-    </div>
+      </div>
+    </section>
   </main>
 </SiteLayout>
+
+<style>
+  .about-introduction {
+    margin-block-start: clamp(.9rem, 2.3vw, 1.8rem);
+    padding-block-start: clamp(1.65rem, 3.5vw, 3.2rem);
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .about-layout {
+    display: grid;
+    align-items: start;
+    gap: clamp(1.7rem, 4.5vw, 4rem);
+    margin-block-start: clamp(1rem, 2vw, 1.45rem);
+  }
+
+  .about-prose { max-inline-size: 65ch; font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.74; }
+
+  .about-prose :global(p:first-child) {
+    max-inline-size: 30ch;
+    color: var(--editorial-heading);
+    font: 500 clamp(1.34rem, 2.05vw, 1.84rem)/1.34 var(--heading-font);
+    letter-spacing: -.025em;
+  }
+
+  .about-prose :global(p + p) { margin-block-start: 1.05em; }
+
+  .about-artwork { min-inline-size: 0; }
+  .about-plate { inline-size: min(100%, 33rem); }
+
+  .plate-frame {
+    padding: clamp(.26rem, .8vw, .64rem);
+    border: 1px solid var(--rule);
+    border-radius: var(--frame-radius);
+    background: var(--plate-paper);
+  }
+
+  .plate-frame img { inline-size: 100%; object-fit: contain; }
+
+  .about-plate figcaption {
+    display: grid;
+    justify-items: center;
+    gap: .34rem;
+    margin-block-start: .75rem;
+    text-align: center;
+  }
+
+  .about-plate cite {
+    color: var(--editorial-heading);
+    font: italic 600 clamp(1rem, 1.65vw, 1.19rem)/1.35 var(--heading-font);
+  }
+
+  .about-plate__artist { color: var(--muted); }
+
+  .about-plate__description {
+    max-inline-size: 45ch;
+    margin-block-start: .15rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .about-plate .credit {
+    padding: .26rem .4rem;
+    text-underline-offset: .18em;
+  }
+
+  @media (min-width: 50rem) {
+    .about-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    .about-artwork { padding-block-start: .1rem; }
+  }
+</style>

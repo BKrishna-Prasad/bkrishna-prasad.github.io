@@ -1,0 +1,131 @@
+---
+import Icon from './Icon.astro';
+import PersonalSectionHeading from './PersonalSectionHeading.astro';
+import { site } from '../config/site';
+
+const { performance } = site;
+const embed = `https://www.youtube-nocookie.com/embed/${performance.videoId}?playsinline=1&autoplay=1`;
+---
+
+<section class="music" aria-labelledby="music-title">
+  <PersonalSectionHeading id="music-title" label="Music" icon="microphone" />
+  <div class="performance">
+    <div class="performance-media" data-performance-media>
+      <a class="performance-play" href={performance.url} aria-label="Play performance" data-performance-play>
+        <img src={performance.thumbnail.url} width={performance.thumbnail.width} height={performance.thumbnail.height}
+          alt="" decoding="async" />
+        <span class="play-indicator" aria-hidden="true"><Icon name="play" size={17} /></span>
+      </a>
+      <template data-performance-template>
+        <iframe src={embed} title={performance.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </template>
+    </div>
+    <div class="performance-copy">
+      <h3>{performance.title}</h3>
+      <p class="metadata">{performance.context}</p>
+      <p class="performance-description">{performance.description}</p>
+      <p class="credit">Video by {performance.credit}.</p>
+      <a class="icon-action watch-link" href={performance.url} target="_blank" rel="noopener noreferrer">
+        <span class="youtube-mark" aria-hidden="true"></span>Watch on YouTube
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const media = document.querySelector<HTMLElement>('[data-performance-media]');
+  const play = media?.querySelector<HTMLAnchorElement>('[data-performance-play]');
+  const template = media?.querySelector<HTMLTemplateElement>('[data-performance-template]');
+
+  if (media && play && template) {
+    play.setAttribute('role', 'button');
+    play.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      play.click();
+    });
+    play.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const frame = template.content.querySelector('iframe')?.cloneNode() as HTMLIFrameElement | undefined;
+      if (!frame || play.hidden) return;
+      event.preventDefault();
+      media.append(frame);
+      play.hidden = true;
+      frame.focus({ preventScroll: true });
+    });
+    window.addEventListener('pagehide', () => {
+      media.querySelector('iframe')?.remove();
+      play.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .performance {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.95rem, 3.8vw, 3.25rem);
+  }
+  .performance-media {
+    position: relative;
+    inline-size: min(100%, 37.5rem);
+    aspect-ratio: 16 / 9;
+    min-block-size: 202px;
+    border: 1px solid var(--rule);
+    border-radius: var(--frame-radius);
+    background: var(--media-backdrop);
+  }
+  .performance-play, .performance-media iframe {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+    border-radius: inherit;
+  }
+  .performance-play {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow var(--transition);
+  }
+  .performance-play > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .play-indicator {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    inline-size: clamp(2.85rem, 4.3vw, 3.55rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px solid #fff9;
+    border-radius: 50%;
+    box-shadow: 0 .18rem .75rem #141d2890;
+    background: var(--play-overlay);
+    transition: background-color var(--transition);
+  }
+  .play-indicator :global(img) { filter: invert(1); margin-inline-start: .14rem; }
+  .performance-play:is(:hover, :focus-visible) { box-shadow: var(--frame-shadow); }
+  .performance-play:is(:hover, :focus-visible) .play-indicator { background: #324e5b; }
+
+  .performance-copy h3 { color: var(--editorial-heading); text-wrap: pretty; }
+  .performance-copy .metadata { margin-block: .38rem .65rem; }
+  .performance-description { max-inline-size: 48ch; }
+  .performance-copy .credit { margin-block-start: .65rem; }
+  .watch-link { gap: .5rem; margin-block-start: .9rem; }
+  .youtube-mark {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    background: var(--youtube-mark);
+    mask: url('/icons/youtube.svg') center / contain no-repeat;
+  }
+  @media (forced-colors: active) {
+    .youtube-mark { forced-color-adjust: none; background: LinkText; }
+  }
+  @media (min-width: 44rem) {
+    .performance { grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); }
+  }
+</style>
